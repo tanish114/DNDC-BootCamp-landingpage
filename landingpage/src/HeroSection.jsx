@@ -1,774 +1,2221 @@
-import React, { useState } from "react";
-import logo from "./assets/logo.jpeg";
-const HeroSection = () => {
+import React, { useEffect, useRef, useState } from "react";
+import rohitSir from "./assets/rohit-sir.webp";
+import maheshSir from "./assets/mahesh-sir.jpeg";
+const GOOGLE_SHEET_URL =
+"https://script.google.com/macros/s/AKfycbwVn45g3EkJMJsG8GilG72cntlYoKYHFjeYz3zkoLBUIE-H91np88AgOLqH3a5lzn2I/exec"
+const WHATSAPP_NUMBER = "917879645092";
+
+const features = [
+  "Live practical training — learn by doing, not just watching",
+  "Real datasets & real projects for your portfolio",
+  "Interview preparation & placement assistance",
+];
+
+const tools = [
+  { name: "Excel", icon: "fa-solid fa-file-excel" },
+  { name: "SQL", icon: "fa-solid fa-database" },
+  { name: "Power BI", icon: "fa-solid fa-chart-pie" },
+  { name: "Python", icon: "fa-brands fa-python" },
+  { name: "ETL", icon: "fa-solid fa-shuffle" },
+];
+
+const mentors = [
+  {
+    name: "Rohit Sir",
+    role: "Data Analytics Mentor",
+    image: rohitSir,
+    experience: "5+ Years",
+    expertise: ["Excel", "SQL", "Power BI", "Python", "Statistics", "ETL"],
+    description:
+      "Every number tells a meaningful story. The real skill is knowing how to transform data into confident decisions.",
+    icon: "fa-solid fa-chart-line",
+  },
+  {
+    name: "Mahesh Sir",
+    role: "Python Mentor",
+    image: maheshSir,
+    experience: "3+ Years",
+    expertise: ["Python", "AI", "Machine Learning", "DSA", "TensorFlow", "OpenCV"],
+    description:
+      "The future belongs to those who question, experiment, and never stop learning every single day.",
+    icon: "fa-brands fa-python",
+  },
+];
+
+const stats = [
+  {
+    target: 3,
+    prefix: "",
+    suffix: " Months",
+    label: "Fast-Track Duration",
+    accent: true,
+  },
+  {
+    target: null,
+    prefix: " Affordable",
+    suffix: " ",
+    label: "One-Time Fee",
+    accent: false,
+  },
+  {
+    target: 5,
+    prefix: "",
+    suffix: " Tools",
+    label: "Excel • SQL • Power BI • Python • ETL",
+    accent: false,
+  },
+  {
+    target: 100,
+    prefix: "",
+    suffix: "%",
+    label: "Practical, Hands-On Learning",
+    accent: true,
+  },
+];
+
+const whyCards = [
+  {
+    icon: "fa-solid fa-stopwatch",
+    title: "No 6–8 Month Wait",
+    description:
+      "Most courses stretch simple topics over months. We cut the fluff and teach exactly what analysts use daily — so you're job-ready in 90 days.",
+  },
+  {
+    icon: "fa-solid fa-indian-rupee-sign",
+    title: "Made Affordable",
+    description:
+      "Quality education shouldn't cost ₹50,000+. At ₹15,000 flat, this course is built for students & professionals on a budget.",
+    strong: "₹15,000 flat",
+  },
+  {
+    icon: "fa-solid fa-laptop-code",
+    title: "100% Practical",
+    description:
+      "Every class is hands-on with real datasets, dashboards and case studies. You learn by building — not by watching endless theory.",
+  },
+];
+
+const roadmap = [
+  {
+    number: "01",
+    month: "Month 1",
+    title: "Excel + SQL Foundations",
+    description:
+      "Advanced Excel (formulas, pivots, dashboards) and SQL from scratch — querying, joins, aggregations on real business databases.",
+    tools: ["Excel", "SQL"],
+  },
+  {
+    number: "02",
+    month: "Month 2",
+    title: "Python + ETL Pipelines",
+    description:
+      "Python for data analysis (Pandas, NumPy), data cleaning, and building practical ETL workflows to extract, transform & load data.",
+    tools: ["Python", "ETL"],
+  },
+  {
+    number: "03",
+    month: "Month 3",
+    title: "Power BI + Capstone Project",
+    description:
+      "Interactive dashboards & reports in Power BI, then a full end-to-end capstone project for your portfolio + interview prep.",
+    tools: ["Power BI", "Project"],
+  },
+];
+
+const audiences = [
+  {
+    number: "01",
+    title: "Students & Freshers",
+    description:
+      "Start a data career fast without spending lakhs or waiting a year.",
+  },
+  {
+    number: "02",
+    title: "Working Professionals",
+    description:
+      "Tight schedule? Upskill in 3 months with flexible time slots.",
+  },
+  {
+    number: "03",
+    title: "Non-Tech Switchers",
+    description:
+      "From sales, HR or commerce — no coding background needed.",
+  },
+  {
+    number: "04",
+    title: "Budget Learners",
+    description:
+      "Get the same core skills of a ₹50K course — at just ₹15,000.",
+  },
+];
+
+const urgencyPoints = [
+  {
+    icon: "fa-solid fa-hourglass-half",
+    title: "Admission Freeze",
+    description: "Closes when seat 30 is booked",
+  },
+  {
+    icon: "fa-solid fa-user-tie",
+    title: "Placement Support",
+    description: "Interview prep for every student",
+  },
+  {
+    icon: "fa-solid fa-bullseye",
+    title: "1-on-1 Doubt Sessions",
+    description: "Personal mentor guidance",
+  },
+];
+
+const faqs = [
+  {
+    question: "Do I need any coding or technical background?",
+    answer:
+      "No. The course starts completely from scratch with Excel and SQL basics before moving to Python. Anyone from any background can join.",
+  },
+  {
+    question: "Why is it only ₹15,000 when other courses cost ₹50,000+?",
+    answer:
+      "We removed the fluff — long theory modules, filler content and inflated pricing. You pay only for the practical skills companies actually hire for: Excel, SQL, Power BI, Python and ETL.",
+  },
+  {
+    question: "How can a 3-month course cover what others teach in 6–8 months?",
+    answer:
+      "Most long courses stretch the same syllabus with slow pacing and extra theory. Our fast-track format is intensive and 100% hands-on, so you learn faster by working directly on real datasets and projects.",
+  },
+  {
+    question: "Are classes live? What if I miss one?",
+    answer:
+      "Yes, all sessions are live and interactive. Recordings are shared after every class so you never fall behind.",
+  },
+  {
+    question: "Will I get a certificate and placement help?",
+    answer:
+      "Yes. On completing your capstone project you receive a verified DNDC certificate, plus resume building, interview preparation and placement assistance.",
+  },
+  {
+    question: "What happens after I fill the form?",
+    answer:
+      "Our team calls you in your chosen time slot, answers your questions, and books your free demo class. No payment is needed to attend the demo.",
+  },
+];
+
+const formSlots = [
+  "11AM - 1PM",
+  "1PM - 4PM",
+  "4PM - 7PM",
+];
+
+
+export default function HeroSection() {
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    slot: "",
+  name: "",
+  email: "",
+  phone: "",
+  courseMode: "",
+});
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [drawerName, setDrawerName] = useState("");
+  const [drawerCourseMode, setDrawerCourseMode] = useState("");
+
+  const [toast, setToast] = useState({
+    visible: false,
+    message: "",
+    error: false,
   });
-const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [drawerSlot, setDrawerSlot] = useState("");
-  const handleChange = (e) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
+
+  const [counts, setCounts] = useState(
+    stats.reduce((acc, stat) => {
+      acc[stat.target] = 0;
+      return acc;
+    }, {})
+  );
+
+  const [progressVisible, setProgressVisible] = useState(false);
+
+  const [scrollPct, setScrollPct] = useState(0);
+  const [headerScrolled, setHeaderScrolled] = useState(false);
+  const [heroSpotlight, setHeroSpotlight] = useState({ x: 50, y: 30 });
+
+  const revealObserverRef = useRef(null);
+  const countObserverRef = useRef(null);
+  const progressRef = useRef(null);
+
+  /* =========================================================
+     SCROLL PROGRESS + HEADER SHRINK (added, purely visual)
+     ========================================================= */
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      setScrollPct(docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0);
+      setHeaderScrolled(scrollTop > 24);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleHeroMouseMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    setHeroSpotlight({
+      x: ((event.clientX - rect.left) / rect.width) * 100,
+      y: ((event.clientY - rect.top) / rect.height) * 100,
+    });
+  };
+
+  const spawnRipple = (event) => {
+    const button = event.currentTarget;
+    const rect = button.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const ripple = document.createElement("span");
+
+    ripple.className = "dndc-ripple";
+    ripple.style.width = `${size}px`;
+    ripple.style.height = `${size}px`;
+    ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+    ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+
+    button.appendChild(ripple);
+
+    setTimeout(() => ripple.remove(), 650);
+  };
+
+  /* =========================================================
+     FONT AWESOME
+     ========================================================= */
+
+  useEffect(() => {
+    const fontAwesomeId = "dndc-font-awesome";
+
+    if (!document.getElementById(fontAwesomeId)) {
+      const link = document.createElement("link");
+      link.id = fontAwesomeId;
+      link.rel = "stylesheet";
+      link.href =
+        "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css";
+      document.head.appendChild(link);
+    }
+
+    const fontId = "dndc-jakarta-font";
+
+    if (!document.getElementById(fontId)) {
+      const preconnect = document.createElement("link");
+      preconnect.rel = "preconnect";
+      preconnect.href = "https://fonts.googleapis.com";
+      document.head.appendChild(preconnect);
+
+      const font = document.createElement("link");
+      font.id = fontId;
+      font.rel = "stylesheet";
+      font.href =
+        "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap";
+      document.head.appendChild(font);
+    }
+  }, []);
+
+  /* =========================================================
+     SCROLL REVEAL
+     ========================================================= */
+
+  useEffect(() => {
+    const elements = document.querySelectorAll("[data-reveal]");
+
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((el) => {
+        el.style.opacity = "1";
+        el.style.transform = "translateY(0)";
+      });
+      return;
+    }
+
+    revealObserverRef.current = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+            revealObserverRef.current?.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px",
+      }
+    );
+
+    elements.forEach((element) => {
+      revealObserverRef.current.observe(element);
+    });
+
+    return () => revealObserverRef.current?.disconnect();
+  }, []);
+
+  /* =========================================================
+     COUNT UP
+     ========================================================= */
+
+  useEffect(() => {
+    const elements = document.querySelectorAll("[data-count-target]");
+
+    if (!("IntersectionObserver" in window)) {
+      const finalCounts = {};
+      stats.forEach((stat) => {
+        finalCounts[stat.target] = stat.target;
+      });
+      setCounts(finalCounts);
+      return;
+    }
+
+    countObserverRef.current = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          const target = Number(entry.target.dataset.countTarget);
+          const duration = 1300;
+          const startTime = performance.now();
+
+          const animate = (currentTime) => {
+            const progress = Math.min(
+              (currentTime - startTime) / duration,
+              1
+            );
+
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const currentValue = Math.round(eased * target);
+
+            setCounts((prev) => ({
+              ...prev,
+              [target]: currentValue,
+            }));
+
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            }
+          };
+
+          requestAnimationFrame(animate);
+          countObserverRef.current?.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.5,
+      }
+    );
+
+    elements.forEach((element) => {
+      countObserverRef.current.observe(element);
+    });
+
+    return () => countObserverRef.current?.disconnect();
+  }, []);
+
+  /* =========================================================
+     PROGRESS BAR
+     ========================================================= */
+
+  useEffect(() => {
+    if (!progressRef.current) return;
+
+    if (!("IntersectionObserver" in window)) {
+      setProgressVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setProgressVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.4,
+      }
+    );
+
+    observer.observe(progressRef.current);
+
+    return () => observer.disconnect();
+  }, []);
+
+  /* =========================================================
+     BODY LOCK WHEN DRAWER IS OPEN
+     ========================================================= */
+
+  useEffect(() => {
+    if (isDrawerOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isDrawerOpen]);
+
+  /* =========================================================
+     ESCAPE KEY
+     ========================================================= */
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape" && isDrawerOpen) {
+        closeDrawer();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isDrawerOpen]);
+
+  /* =========================================================
+     FORM
+     ========================================================= */
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
     }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    
-    // REPLACE THIS URL with the exact Web App URL you copied from your Google Apps Script deployment
-    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyM7oS6_jJl-7CySyBjNec9AoLrTmXgMZkpITNEGI77O__SyKgug3QV95ekoKWgjwxc/exec";
+  const showToast = (message, error = false) => {
+    setToast({
+      visible: true,
+      message,
+      error,
+    });
 
-    try {
-      const response = await fetch(GOOGLE_SHEET_URL, {
-        method: "POST",
-        mode: "no-cors", // Required to bypass browser CORS checks with Google Scripts
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-
-      alert("Registration Successful! Your seat details have been saved.");
-      
-      // Resets the form inputs cleanly after successful entry submission
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        slot: "",
-      });
-      
-    } catch (error) {
-      console.error("Error submitting form data:", error);
-      alert("Something went wrong. Please try again.");
-    }
+    setTimeout(() => {
+      setToast((previous) => ({
+        ...previous,
+        visible: false,
+      }));
+    }, 4000);
   };
 
+  const handleSubmit = async (event) => {
+  event.preventDefault();
+
+  setIsSubmitting(true);
+
+  try {
+    const formBody = new URLSearchParams();
+
+    formBody.append("name", formData.name);
+    formBody.append("email", formData.email);
+    formBody.append("phone", formData.phone);
+    formBody.append("courseMode", formData.courseMode);
+
+    await fetch(GOOGLE_SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: formBody,
+    });
+
+    showToast("Registration successful! We will call you.");
+
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      courseMode: "",
+    });
+
+  } catch (error) {
+    console.error("Form submit error:", error);
+
+    showToast("Something went wrong. Please try again.", true);
+
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
+  /* =========================================================
+     SCROLL TO FORM
+     ========================================================= */
+
+  const scrollToForm = () => {
+    const form = document.getElementById("registration-form");
+
+    if (!form) return;
+
+    form.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+
+    form.style.borderColor = "rgba(255,102,0,0.8)";
+
+    setTimeout(() => {
+      form.style.borderColor = "";
+    }, 1200);
+  };
+
+  /* =========================================================
+     DRAWER
+     ========================================================= */
+
+  const closeDrawer = () => {
+    setIsDrawerOpen(false);
+  };
+
+  const sendWhatsAppRequest = () => {
+  const name = drawerName.trim();
+
+  if (!name || !drawerCourseMode) return;
+
+  const message =
+    "Hey, this is " +
+    name +
+    ". I want to know about the 3-month Data Analytics course. I am interested in the " +
+    drawerCourseMode +
+    " course.";
+
+  const encoded = encodeURIComponent(message);
+
+  const isMobile =
+    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+      navigator.userAgent
+    );
+
+  const url = isMobile
+    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`
+    : `https://web.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encoded}`;
+
+  window.open(url, "_blank");
+
+  closeDrawer();
+};
+
   return (
-    <div className="min-h-screen bg-white text-gray-950 selection:bg-[#ff6600] selection:text-white antialiased relative overflow-hidden flex flex-col pb-24">
-      
-      {/* PREMIUM DYNAMIC MESH BACKGROUND ANIMATION */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1.2px,transparent_1.2px)] [background-size:24px_24px] opacity-60"></div>
-        <div className="absolute -top-48 -left-20 w-[600px] h-[600px] bg-gradient-to-tr from-[#ff6600]/15 via-orange-300/10 to-transparent rounded-full blur-3xl animate-[spin_20s_infinite_linear] opacity-80"></div>
-        <div className="absolute top-1/4 -right-20 w-[500px] h-[500px] bg-gradient-to-bl from-orange-200/30 via-[#ff6600]/10 to-transparent rounded-full blur-3xl animate-[pulse_8s_infinite_alternate]"></div>
-        <div className="absolute top-1/3 left-1/3 w-[350px] h-[350px] bg-gradient-to-r from-orange-100/40 to-transparent rounded-full blur-3xl animate-[bounce_10s_infinite_alternate]"></div>
+    <div
+      className="min-h-screen overflow-x-hidden bg-[#0b0f17] text-[#eef2f8] antialiased"
+      style={{
+        fontFamily:
+          '"Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+        paddingBottom: "72px",
+      }}
+    >
+      {/* =====================================================
+          CUSTOM KEYFRAMES
+          ===================================================== */}
+
+      <style>
+        
+        {`
+        /* ---- Gen-Z animation layer (added on top, nothing removed) ---- */
+
+        [data-reveal] {
+          transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+
+        @keyframes dndc-gradient-x {
+          0%, 100% {
+            background-position: 0% 50%;
+          }
+          50% {
+            background-position: 100% 50%;
+          }
+        }
+
+        .dndc-gradient-text {
+          background: linear-gradient(90deg, #ff6600, #ffb066, #ff6600);
+          background-size: 220% auto;
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: dndc-gradient-x 5s ease-in-out infinite;
+        }
+
+        @keyframes dndc-particle-drift {
+          0% {
+            transform: translate3d(0, 10px, 0) scale(0.8);
+            opacity: 0;
+          }
+          15% {
+            opacity: 0.9;
+          }
+          85% {
+            opacity: 0.5;
+          }
+          100% {
+            transform: translate3d(0, -140px, 0) scale(1.1);
+            opacity: 0;
+          }
+        }
+
+        .dndc-particle {
+          animation: dndc-particle-drift 7s ease-in-out infinite;
+        }
+
+        @keyframes dndc-toast-in {
+          0% {
+            transform: translate(-50%, 40px) scale(0.9);
+            opacity: 0;
+          }
+          60% {
+            transform: translate(-50%, -6px) scale(1.02);
+            opacity: 1;
+          }
+          100% {
+            transform: translate(-50%, 0) scale(1);
+            opacity: 1;
+          }
+        }
+
+        .dndc-toast-bounce {
+          animation: dndc-toast-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        @keyframes dndc-cta-rise {
+          from {
+            transform: translateY(100%);
+          }
+          to {
+            transform: translateY(0);
+          }
+        }
+
+        .dndc-cta-rise {
+          animation: dndc-cta-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+        }
+
+        @keyframes dndc-ripple {
+          from {
+            transform: scale(0);
+            opacity: 0.55;
+          }
+          to {
+            transform: scale(2.6);
+            opacity: 0;
+          }
+        }
+
+        .dndc-ripple {
+          position: absolute;
+          border-radius: 9999px;
+          background: rgba(255, 255, 255, 0.55);
+          pointer-events: none;
+          transform: scale(0);
+          animation: dndc-ripple 650ms ease-out forwards;
+        }
+
+        .dndc-tilt-card {
+          transition:
+            transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+            box-shadow 420ms ease,
+            border-color 300ms ease;
+        }
+
+        .dndc-tilt-card:hover {
+          transform: translateY(-6px) rotate(-0.6deg) scale(1.012);
+        }
+
+        .dndc-tilt-card:nth-child(even):hover {
+          transform: translateY(-6px) rotate(0.6deg) scale(1.012);
+        }
+
+        @keyframes dndc-badge-shimmer {
+          0% {
+            background-position: -160% 0;
+          }
+          100% {
+            background-position: 160% 0;
+          }
+        }
+
+        .dndc-badge-shimmer {
+          background-image: linear-gradient(
+            100deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.5) 50%,
+            transparent 70%
+          );
+          background-size: 220% 100%;
+          animation: dndc-badge-shimmer 3.2s ease-in-out infinite;
+        }
+
+        header {
+          transition: height 300ms ease, box-shadow 300ms ease,
+            background-color 300ms ease;
+        }
+
+        @keyframes dndc-count-pop {
+          0% {
+            transform: scale(1);
+          }
+          40% {
+            transform: scale(1.14);
+          }
+          100% {
+            transform: scale(1);
+          }
+        }
+
+        .dndc-count-pop {
+          animation: dndc-count-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes dndc-float-a {
+          from {
+            transform: translate(0, 0) scale(1);
+          }
+          to {
+            transform: translate(60px, 40px) scale(1.12);
+          }
+        }
+          .mentor-image {
+  animation: mentorFloat 6s ease-in-out infinite;
+}
+
+@keyframes mentorFloat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.025);
+  }
+}
+          .mentor-heading {
+  animation: headingReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes headingReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+    letter-spacing: 0.02em;
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: -0.025em;
+  }
+}
+  .mentor-glow {
+  animation: mentorGlow 4s ease-in-out infinite;
+}
+
+@keyframes mentorGlow {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.15;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.12);
+    opacity: 0.28;
+  }
+}
+  .mentor-icon {
+  animation: mentorIconPulse 3s ease-in-out infinite;
+}
+
+@keyframes mentorIconPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(255, 102, 0, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(255, 102, 0, 0.18);
+  }
+}
+  .mentor-skill {
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    background 300ms ease,
+    color 300ms ease;
+}
+
+.mentor-skill:hover {
+  box-shadow: 0 6px 20px rgba(255, 102, 0, 0.12);
+}
+
+        @keyframes dndc-float-b {
+          from {
+            transform: translate(0, 0) scale(1.05);
+          }
+          to {
+            transform: translate(-70px, -50px) scale(0.95);
+          }
+        }
+
+        @keyframes dndc-ping {
+          0% {
+            transform: scale(0.6);
+            opacity: 1;
+          }
+          80%,
+          100% {
+            transform: scale(1.6);
+            opacity: 0;
+          }
+        }
+
+        @keyframes dndc-shine {
+          0% {
+            left: -80%;
+          }
+          55%,
+          100% {
+            left: 130%;
+          }
+        }
+
+        @keyframes dndc-wobble {
+          0%,
+          100% {
+            transform: rotate(4deg) scale(1);
+          }
+          50% {
+            transform: rotate(-2deg) scale(1.06);
+          }
+        }
+
+        @keyframes dndc-blink {
+          0%,
+          100% {
+            opacity: 1;
+          }
+          50% {
+            opacity: 0.45;
+          }
+        }
+
+        @keyframes dndc-flame-pulse {
+          0%,
+          100% {
+            transform: scale(1);
+          }
+          50% {
+            transform: scale(1.1);
+          }
+        }
+
+        @keyframes dndc-faq-open {
+          from {
+            opacity: 0;
+            transform: translateY(-6px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: 0.01ms !important;
+          }
+
+          .dndc-tilt-card:hover,
+          .dndc-tilt-card:nth-child(even):hover {
+            transform: none !important;
+          }
+        }
+
+        details summary::-webkit-details-marker {
+          display: none;
+        }
+
+        details summary {
+          list-style: none;
+        }
+
+        details summary::marker {
+          display: none;
+        }
+
+        details[open] .faq-plus {
+          transform: rotate(45deg);
+        }
+
+        details[open] .faq-answer {
+          animation: dndc-faq-open 0.3s ease;
+        }
+      `}</style>
+
+      {/* =====================================================
+          SCROLL PROGRESS BAR (added)
+          ===================================================== */}
+
+      <div
+        aria-hidden="true"
+        className="fixed left-0 top-0 z-[110] h-[3px] w-full bg-transparent"
+      >
+        <div
+          className="h-full bg-gradient-to-r from-[#ff6600] via-[#ffa04d] to-[#ff6600] shadow-[0_0_10px_rgba(255,102,0,0.6)] transition-[width] duration-150 ease-out"
+          style={{ width: `${scrollPct}%` }}
+        />
       </div>
 
-      {/* PERMANENTLY FIXED HEADER - Stays visible always */}
-      {/* PERMANENTLY FIXED HEADER - Stays visible always */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-gray-100 shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
-          
-          {/* Main Brand Container - Scaled high to let the square logo expand naturally */}
-          <div className="flex items-center">
-            <img 
-              src={logo} 
-              alt="DNDC Logo" 
-              className="h-20 w-auto object-contain object-left block transition-transform hover:scale-105"
-            />
-          </div>
+      {/* =====================================================
+          ANIMATED BACKGROUND
+          ===================================================== */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      >
+        {/* Floating sparkle particles (added, gen-z flair) */}
+        {[
+          { left: "8%", delay: "0s", size: "3px" },
+          { left: "22%", delay: "1.4s", size: "2px" },
+          { left: "38%", delay: "0.6s", size: "4px" },
+          { left: "55%", delay: "2.1s", size: "2px" },
+          { left: "68%", delay: "0.9s", size: "3px" },
+          { left: "82%", delay: "1.8s", size: "2px" },
+          { left: "92%", delay: "0.3s", size: "3px" },
+        ].map((p, i) => (
+          <span
+            key={i}
+            className="dndc-particle absolute bottom-0 rounded-full bg-[#ff9445]"
+            style={{
+              left: p.left,
+              width: p.size,
+              height: p.size,
+              animationDelay: p.delay,
+              boxShadow: "0 0 8px rgba(255,148,69,0.8)",
+            }}
+          />
+        ))}
+
+        <div
+          className="absolute inset-0 opacity-100"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(255,255,255,0.055) 1px, transparent 1px)",
+            backgroundSize: "26px 26px",
+            maskImage:
+              "radial-gradient(ellipse 90% 70% at 50% 30%, #000 40%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 90% 70% at 50% 30%, #000 40%, transparent 100%)",
+          }}
+        />
+
+        <div
+          className="absolute -left-[120px] -top-[180px] h-[520px] w-[520px] rounded-full opacity-50 blur-[90px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(255,102,0,0.32), transparent 65%)",
+            animation: "dndc-float-a 16s ease-in-out infinite alternate",
+          }}
+        />
+
+        <div
+          className="absolute -right-[160px] top-[30%] h-[460px] w-[460px] rounded-full opacity-50 blur-[90px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(255,140,60,0.2), transparent 65%)",
+            animation: "dndc-float-b 20s ease-in-out infinite alternate",
+          }}
+        />
+
+        <div
+          className="absolute bottom-[-140px] left-[30%] h-[380px] w-[380px] rounded-full opacity-50 blur-[90px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(80,120,255,0.14), transparent 65%)",
+            animation:
+              "dndc-float-a 24s ease-in-out infinite alternate-reverse",
+          }}
+        />
+      </div>
+
+      {/* =====================================================
+          HEADER
+          ===================================================== */}
+
+      <header
+        className={`fixed left-0 right-0 top-0 z-[90] border-b border-white/[0.08] bg-[#0b0f17]/[0.82] backdrop-blur-[14px] ${
+          headerScrolled
+            ? "h-[58px] shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
+            : "h-[68px]"
+        }`}
+      >
+        <div className="mx-auto flex h-full max-w-[1160px] items-center justify-between px-5">
+          <a
+            href="https://dndc.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-[10px] text-[#eef2f8] no-underline transition-transform duration-300 hover:scale-[1.03]"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#ff6600] to-[#ff9445] text-white shadow-[0_6px_18px_rgba(255,102,0,0.35)] transition-transform duration-300">
+              <i className="fa-solid fa-chart-line text-[1.05rem]" />
+            </span>
+
+            <span className="text-[1.3rem] font-extrabold tracking-[0.02em]">
+              DNDC
+              {/* <span className="text-[#ff6600]">.in</span> */}
+            </span>
+          </a>
 
           <button
-            className="bg-[#ff6600] hover:bg-[#e05a00] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-lg shadow-sm shadow-orange-500/20 transition-all active:scale-95 hover:shadow-md flex-shrink-0"
+            type="button"
             onClick={() => setIsDrawerOpen(true)}
+            onMouseDown={spawnRipple}
+            className="relative inline-flex cursor-pointer items-center justify-center gap-[6px] overflow-hidden rounded-xl border-0 bg-gradient-to-br from-[#ff6600] to-[#ff8a3d] px-4 py-2.5 text-[0.72rem] font-extrabold uppercase tracking-[0.06em] text-white shadow-[0_8px_24px_rgba(255,102,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#ff7d26] hover:to-[#ff9b57] hover:shadow-[0_12px_30px_rgba(255,102,0,0.4)] active:scale-[0.97] sm:text-[0.72rem]"
           >
-            Request Callback
+            <i className="fa-solid fa-phone-volume" />
+            <span>Request Callback</span>
           </button>
         </div>
       </header>
 
-      {/* HERO MAIN BODY - pt-20 added to clear the fixed header block height */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 relative z-10 w-full my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          
-          {/* LEFT SIDE CONTENT */}
-          <div className="lg:col-span-7 flex flex-col space-y-4 order-2 lg:order-1">
-            <div className="inline-flex items-center space-x-2 bg-orange-50 border border-orange-200 text-[#ff6600] px-3 py-1 rounded-full text-[11px] font-bold w-fit shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#ff6600] animate-ping"></span>
-              <span>Admissions Open 2026</span>
+      <main className="relative z-10">
+        {/* ===================================================
+            HERO
+            =================================================== */}
+
+        <section
+          id="hero-section"
+          onMouseMove={handleHeroMouseMove}
+          className="relative mx-auto grid min-h-[calc(100vh-140px)] max-w-[1160px] grid-cols-1 items-center gap-6 px-5 pb-5 pt-[84px] lg:grid-cols-[1.15fr_0.85fr] lg:gap-8"
+        >
+          {/* Cursor-follow spotlight (added, desktop hover only) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 hidden opacity-70 transition-[background] duration-300 lg:block"
+            style={{
+              background: `radial-gradient(420px circle at ${heroSpotlight.x}% ${heroSpotlight.y}%, rgba(255,102,0,0.10), transparent 70%)`,
+            }}
+          />
+          <div
+            data-reveal
+            className="order-2 flex flex-col gap-3 opacity-0 transition-all duration-700 lg:order-1"
+            style={{ transform: "translateY(28px)" }}
+          >
+            <div className="dndc-badge-shimmer relative flex w-fit items-center gap-2 overflow-hidden rounded-full border border-[rgba(255,102,0,0.35)] bg-[rgba(255,102,0,0.12)] px-3.5 py-1.5 text-[0.72rem] font-extrabold uppercase tracking-[0.08em] text-[#ff6600]">
+              <span className="relative h-2 w-2 shrink-0 rounded-full bg-[#ff6600]">
+                <span
+                  className="absolute -inset-1 rounded-full border-2 border-[#ff6600]"
+                  style={{
+                    animation:
+                      "dndc-ping 1.6s cubic-bezier(0,0,0.2,1) infinite",
+                  }}
+                />
+              </span>
+              Admissions Open — New Batch 2026
             </div>
 
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-gray-950 tracking-tight leading-tight">
-              Become a <span className="text-[#ff6600] relative inline-block">Data Analyst<span className="absolute left-0 bottom-0.5 w-full h-1 bg-[#ff6600]/20 rounded"></span></span>
+            <h1 className="text-[clamp(1.9rem,4.5vw,3rem)] font-extrabold leading-[1.15] tracking-[-0.02em]">
+              Become a{" "}
+              <span className="relative z-0 inline-block">
+                <span className="dndc-gradient-text">Data Analyst</span>
+                <span className="absolute bottom-1 left-0 -z-10 h-2 w-full rounded bg-[rgba(255,102,0,0.12)]" />
+              </span>
               <br />
-              with Generative AI at DNDC
+              in Just{" "}
+              <span className="dndc-gradient-text">3 Months</span>
             </h1>
 
-            <p className="text-gray-600 text-xs sm:text-sm leading-relaxed max-w-xl">
-              Master Excel, SQL, Power BI, Python and Generative AI through
-              live classes, hands-on projects and expert mentorship.
+            <p className="max-w-[540px] text-[0.98rem] leading-relaxed text-[#9aa5b8]">
+              A fast, practical &amp; affordable program by{" "}
+              <strong>DNDC</strong> — built for people who can't spend{" "}
+              <s className="text-[#647084]">6–8 months</s> or{" "}
+              <s className="text-[#647084]">₹50,000+</s> on a full course.
+              Learn only what the industry actually needs.
             </p>
 
-            {/* Feature Points */}
-            <div className="space-y-2.5 pt-1">
-              {[
-                "Live Classroom Training with Industry Experts.",
-                "Real-world Projects to build your portfolio.",
-                "Interview Preparation and Placement Assistance."
-              ].map((feature, idx) => (
-                <div key={idx} className="flex items-start space-x-2.5 group">
-                  <div className="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-orange-100 flex items-center justify-center group-hover:bg-[#ff6600] transition-colors duration-200">
-                    <div className="w-2 h-2 rounded-full bg-[#ff6600] group-hover:bg-white transition-colors duration-200"></div>
-                  </div>
-                  <p className="text-gray-700 text-xs sm:text-sm font-medium">{feature}</p>
+            {/* PRICE CARD */}
+
+            <div
+              data-reveal
+              className="relative flex max-w-[460px] items-center justify-between gap-4 overflow-hidden rounded-2xl border border-[rgba(255,102,0,0.35)] bg-gradient-to-br from-[rgba(255,102,0,0.14)] to-[rgba(255,102,0,0.04)] px-[22px] py-[14px] opacity-0 transition-all duration-700"
+              style={{
+                transform: "translateY(28px)",
+              }}
+            >
+              <div
+                className="absolute left-[-80%] top-0 h-full w-[60%]"
+                style={{
+                  background:
+                    "linear-gradient(105deg, transparent, rgba(255,255,255,0.08), transparent)",
+                  animation: "dndc-shine 3.6s ease-in-out infinite",
+                }}
+              />
+
+              <div className="relative">
+                <span className="block text-[0.68rem] font-extrabold uppercase tracking-[0.1em] text-[#9aa5b8]">
+                  Full Course Fee
+                </span>
+
+                <div className="my-0.5 flex items-baseline gap-3">
+                  <span className="text-base font-semibold text-[#647084] line-through">
+                    ₹45,000
+                  </span>
+
+                  <span className="text-[2rem] font-extrabold text-[#ff6600] [text-shadow:0_0_26px_rgba(255,102,0,0.45)]">
+                    ₹15,000
+                  </span>
                 </div>
-              ))}
+
+                <span className="text-[0.74rem] font-bold text-[#2ee59d]">
+                  <i className="fa-solid fa-bolt mr-1" />
+                  100% Practical • Job-Focused
+                </span>
+              </div>
+
+              {/* <span
+                className="relative whitespace-nowrap rounded-[10px] bg-[#ff6600] px-3 py-2 text-[0.72rem] font-extrabold text-white shadow-[0_6px_18px_rgba(255,102,0,0.4)]"
+                style={{
+                  animation: "dndc-wobble 3s ease-in-out infinite",
+                }}
+              >
+                SAVE 66%
+              </span> */}
             </div>
 
-            {/* Tools Section */}
-            <div className="pt-4 border-t border-gray-100">
-              <h3 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Tools You'll Learn</h3>
+            {/* FEATURES */}
+
+            <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+              {features.map((feature) => (
+                <li
+                  key={feature}
+                  className="flex items-start gap-2.5 text-[0.86rem] font-medium text-[#9aa5b8]"
+                >
+                  <i className="fa-solid fa-circle-check mt-1 shrink-0 text-[#ff6600]" />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            {/* TOOLS */}
+
+            <div className="border-t border-white/[0.08] pt-2.5">
+              <span className="mb-2.5 block text-[0.66rem] font-extrabold uppercase tracking-[0.12em] text-[#647084]">
+                Tools You'll Master
+              </span>
+
               <div className="flex flex-wrap gap-1.5">
-                {["Excel", "SQL", "Power BI", "Python", "Gen AI", "Jupyter"].map((tool) => (
-                  <span 
-                    key={tool} 
-                    className="bg-white/90 backdrop-blur-sm border border-gray-200 text-gray-800 px-2.5 py-1 rounded-md text-[11px] font-bold hover:border-[#ff6600] hover:text-[#ff6600] transition-all duration-150 shadow-sm cursor-default"
+                {tools.map((tool) => (
+                  <span
+                    key={tool.name}
+                    className="inline-flex cursor-default items-center gap-1.5 rounded-[10px] border border-white/[0.08] bg-[rgba(22,28,42,0.72)] px-3 py-1 text-[0.78rem] font-bold text-[#eef2f8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ff6600] hover:shadow-[0_8px_20px_rgba(255,102,0,0.18)]"
                   >
-                    {tool}
+                    <i className={`${tool.icon} text-[#ff6600]`} />
+                    {tool.name}
                   </span>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* RIGHT SIDE FORM */}
-          <div 
-            id="registration-form" 
-            className="lg:col-span-5 bg-white/95 backdrop-blur-md border border-gray-100 rounded-xl shadow-lg shadow-gray-200/50 p-5 sm:p-6 order-1 lg:order-2 scroll-mt-24 group hover:border-orange-200/80 transition-all duration-300"
+          {/* FORM */}
+
+          <aside
+            id="registration-form"
+            data-reveal
+            className="order-1 relative scroll-mt-[84px] rounded-[20px] border border-white/[0.08] bg-[rgba(22,28,42,0.72)] p-[22px_22px] shadow-[0_10px_40px_rgba(0,0,0,0.45)] backdrop-blur-[16px] opacity-0 transition-all duration-700 hover:border-[rgba(255,102,0,0.35)] lg:order-2"
+            style={{ transform: "translateY(28px)" }}
           >
-            <div className="text-center lg:text-left mb-4">
-              <h2 className="text-lg sm:text-xl font-black text-gray-950">
-                Book Your <span className="text-[#ff6600]">FREE Demo</span>
+            <div
+              className="pointer-events-none absolute inset-[-1px] rounded-[21px] opacity-100"
+              style={{
+                background:
+                  "linear-gradient(135deg, rgba(255,102,0,0.5), transparent 40%, transparent 60%, rgba(255,102,0,0.25))",
+                padding: "1px",
+                WebkitMask:
+                  "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                WebkitMaskComposite: "xor",
+                maskComposite: "exclude",
+              }}
+            />
+
+            <div className="relative">
+              <div className="mb-[12px]">
+                <h2 className="text-[1.35rem] font-extrabold">
+                  Book Your <span className="text-[#ff6600]">FREE Demo</span>
+                </h2>
+
+                <div className="mt-1.5 h-[3px] w-12 rounded-sm bg-[#ff6600] transition-all duration-300 hover:w-[84px]" />
+
+                <p className="mt-1.5 text-[0.78rem] text-[#9aa5b8]">
+                  Fill the form — our team will call you within 24 hrs
+                </p>
+              </div>
+
+              <form
+                onSubmit={handleSubmit}
+                autoComplete="on"
+                className="flex flex-col gap-[10px]"
+              >
+                {/* NAME */}
+
+                <div className="relative">
+                  <i className="fa-solid fa-user pointer-events-none absolute left-[15px] top-1/2 -translate-y-1/2 text-[0.82rem] text-[#647084]" />
+
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Full Name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    className="w-full rounded-xl border border-white/[0.08] bg-[rgba(10,14,22,0.6)] px-[15px] py-[10px] pl-[42px] text-[0.86rem] font-medium text-[#eef2f8] outline-none transition-all duration-200 placeholder:text-[#647084] focus:border-[#ff6600] focus:shadow-[0_0_0_3px_rgba(255,102,0,0.15)]"
+                  />
+                </div>
+
+                {/* EMAIL */}
+
+                <div className="relative">
+                  <i className="fa-solid fa-envelope pointer-events-none absolute left-[15px] top-1/2 -translate-y-1/2 text-[0.82rem] text-[#647084]" />
+
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Email Address"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    className="w-full rounded-xl border border-white/[0.08] bg-[rgba(10,14,22,0.6)] px-[15px] py-[10px] pl-[42px] text-[0.86rem] font-medium text-[#eef2f8] outline-none transition-all duration-200 placeholder:text-[#647084] focus:border-[#ff6600] focus:shadow-[0_0_0_3px_rgba(255,102,0,0.15)]"
+                  />
+                </div>
+
+                {/* PHONE */}
+
+                <div className="relative">
+                  <i className="fa-solid fa-phone pointer-events-none absolute left-[15px] top-1/2 -translate-y-1/2 text-[0.82rem] text-[#647084]" />
+
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Phone Number"
+                    pattern="[0-9+ -]{10,13}"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    required
+                    className="w-full rounded-xl border border-white/[0.08] bg-[rgba(10,14,22,0.6)] px-[15px] py-[10px] pl-[42px] text-[0.86rem] font-medium text-[#eef2f8] outline-none transition-all duration-200 placeholder:text-[#647084] focus:border-[#ff6600] focus:shadow-[0_0_0_3px_rgba(255,102,0,0.15)]"
+                  />
+                </div>
+
+                {/* COURSE MODE */}
+
+<div className="relative">
+  <i className="fa-solid fa-graduation-cap pointer-events-none absolute left-[15px] top-1/2 z-10 -translate-y-1/2 text-[0.82rem] text-[#647084]" />
+
+  <select
+    name="courseMode"
+    value={formData.courseMode}
+    onChange={handleChange}
+    required
+    className="w-full cursor-pointer appearance-none rounded-xl border border-white/[0.08] bg-[rgba(10,14,22,0.6)] px-[15px] py-[10px] pl-[42px] pr-[40px] text-[0.86rem] font-medium text-[#eef2f8] outline-none transition-all duration-200 focus:border-[#ff6600] focus:shadow-[0_0_0_3px_rgba(255,102,0,0.15)]"
+  >
+    <option value="" disabled className="bg-[#0b0f17] text-[#647084]">
+      Select Course Mode
+    </option>
+
+    <option
+      value="Offline"
+      className="bg-[#0b0f17] text-[#eef2f8]"
+    >
+      Offline Course
+    </option>
+
+    <option
+      value="Online"
+      className="bg-[#0b0f17] text-[#eef2f8]"
+    >
+      Online Course
+    </option>
+  </select>
+
+  <i className="fa-solid fa-chevron-down pointer-events-none absolute right-[15px] top-1/2 -translate-y-1/2 text-[0.7rem] text-[#647084]" />
+</div>
+
+                {/* SUBMIT */}
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  onMouseDown={!isSubmitting ? spawnRipple : undefined}
+                  className={`relative mt-0 inline-flex w-full items-center justify-center gap-1.5 overflow-hidden rounded-xl border-0 py-[12px] text-[0.85rem] font-extrabold uppercase tracking-[0.06em] text-white transition-all duration-200 ${
+                    isSubmitting
+                      ? "cursor-not-allowed bg-[#3a4356] shadow-none"
+                      : "cursor-pointer bg-gradient-to-br from-[#ff6600] to-[#ff8a3d] shadow-[0_8px_24px_rgba(255,102,0,0.28)] hover:-translate-y-0.5 hover:from-[#ff7d26] hover:to-[#ff9b57] hover:shadow-[0_12px_30px_rgba(255,102,0,0.4)] active:scale-[0.97]"
+                  }`}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <i className="fa-solid fa-circle-notch fa-spin" />
+                      Submitting...
+                    </>
+                  ) : (
+                    "Register Now — It's Free"
+                  )}
+                </button>
+
+                <p className="text-center text-[0.7rem] text-[#647084]">
+                  <i className="fa-solid fa-lock mr-1 text-[#2ee59d]" />
+                  Your details are safe. No spam, ever.
+                </p>
+              </form>
+            </div>
+          </aside>
+        </section>
+
+        {/* ===================================================
+            STATS
+            =================================================== */}
+
+        <section
+          id="stats-section"
+          className="border-y border-white/[0.08] bg-[rgba(15,21,34,0.55)] py-[42px]"
+        >
+          <div className="mx-auto grid max-w-[1160px] grid-cols-2 gap-x-3 gap-y-[26px] px-5 text-center lg:grid-cols-4 lg:gap-[22px]">
+            {stats.map((stat, index) => (
+              <div
+                key={stat.label}
+                data-reveal
+                className={`opacity-0 transition-all duration-700 ${
+                  index > 0
+                    ? "border-l border-white/[0.08] max-lg:border-l-0"
+                    : ""
+                }`}
+                style={{ transform: "translateY(28px)" }}
+              >
+                <h3
+  data-count-target={stat.target ?? undefined}
+  className={`dndc-count-pop inline-block text-[clamp(1.4rem,3vw,2rem)] font-extrabold ${
+    stat.accent ? "text-[#ff6600]" : "text-[#eef2f8]"
+  }`}
+>
+  {stat.target === null ? (
+    <>
+      <span>{stat.prefix}</span>
+      <br />
+      <span>{stat.suffix}</span>
+    </>
+  ) : (
+    <>
+      {stat.prefix}
+      {counts[stat.target] ?? 0}
+      {stat.suffix}
+    </>
+  )}
+</h3>
+
+                <p className="mt-1.5 text-[0.68rem] font-bold uppercase tracking-[0.1em] text-[#647084] max-sm:text-[0.6rem]">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ===================================================
+            WHY SECTION
+            =================================================== */}
+
+        <section
+          id="why-section"
+          className="mx-auto max-w-[1160px] px-5 py-[70px] max-sm:px-4 max-sm:py-12"
+        >
+          <div
+            data-reveal
+            className="mx-auto mb-11 max-w-[620px] text-center opacity-0 transition-all duration-700 max-sm:mb-[30px]"
+            style={{ transform: "translateY(28px)" }}
+          >
+            <span className="text-[0.66rem] font-extrabold uppercase tracking-[0.16em] text-[#647084]">
+              Why DNDC Fast-Track?
+            </span>
+
+            <h2 className="mt-1.5 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold tracking-[-0.01em]">
+              Full Skill.{" "}
+              <span className="text-[#ff6600]">
+                Half the Time. Third the Price.
+              </span>
+            </h2>
+
+            <div className="mx-auto mt-3.5 h-[3px] w-12 rounded-sm bg-[#ff6600]" />
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            {whyCards.map((card) => (
+              <article
+                key={card.title}
+                data-reveal
+                className="group rounded-2xl border border-white/[0.08] bg-[rgba(22,28,42,0.72)] p-7 shadow-none opacity-0 transition-all duration-700 hover:-translate-y-1.5 hover:rotate-[-0.6deg] hover:scale-[1.012] hover:border-[rgba(255,102,0,0.35)] hover:shadow-[0_16px_40px_rgba(255,102,0,0.1)]"
+                style={{ transform: "translateY(28px)" }}
+              >
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-[13px] border border-[rgba(255,102,0,0.35)] bg-[rgba(255,102,0,0.12)] text-[1.15rem] text-[#ff6600] transition-all duration-300 group-hover:rotate-[-6deg] group-hover:scale-[1.08] group-hover:bg-[#ff6600] group-hover:text-white">
+                  <i className={card.icon} />
+                </div>
+
+                <h3 className="mb-2 text-[1.02rem] font-extrabold">
+                  {card.title}
+                </h3>
+
+                <p className="text-[0.85rem] text-[#9aa5b8]">
+                  {card.strong ? (
+                    <>
+                      Quality education shouldn't cost ₹50,000+. At{" "}
+                      <strong>{card.strong}</strong>, this course is built for
+                      students &amp; professionals on a budget.
+                    </>
+                  ) : (
+                    card.description
+                  )}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ===================================================
+            ROADMAP
+            =================================================== */}
+
+        <section
+          id="roadmap-section"
+          className="border-y border-white/[0.08] bg-[rgba(15,21,34,0.55)] py-[70px] max-sm:py-12"
+        >
+          <div className="mx-auto max-w-[1160px] px-5">
+            <div
+              data-reveal
+              className="mx-auto mb-11 max-w-[620px] text-center opacity-0 transition-all duration-700 max-sm:mb-[30px]"
+              style={{ transform: "translateY(28px)" }}
+            >
+              <span className="text-[0.66rem] font-extrabold uppercase tracking-[0.16em] text-[#647084]">
+                Learning Path
+              </span>
+
+              <h2 className="mt-1.5 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold">
+                Your 3-Month{" "}
+                <span className="text-[#ff6600]">Curriculum Roadmap</span>
               </h2>
-              <div className="w-12 h-0.5 bg-[#ff6600] mx-auto lg:mx-0 mt-1 rounded-full transition-all duration-300 group-hover:w-20"></div>
+
+              <div className="mx-auto mt-3.5 h-[3px] w-12 rounded-sm bg-[#ff6600]" />
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-3">
-              <div>
-                <input
-                  type="text"
-                  placeholder="Full Name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full bg-gray-50/50 border border-gray-200 rounded-lg px-3.5 py-2.5 text-xs font-medium text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#ff6600] focus:bg-white transition-all shadow-inner"
-                />
-              </div>
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+              {roadmap.map((item) => (
+                <article
+                  key={item.number}
+                  data-reveal
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#141a29] p-[26px_24px] opacity-0 transition-all duration-700 hover:-translate-y-1.5 hover:rotate-[0.6deg] hover:scale-[1.012] hover:border-[rgba(255,102,0,0.35)]"
+                  style={{ transform: "translateY(28px)" }}
+                >
+                  <span className="absolute right-[18px] top-3.5 text-[2.4rem] font-extrabold text-[rgba(255,102,0,0.12)] transition-colors group-hover:text-[rgba(255,102,0,0.3)]">
+                    {item.number}
+                  </span>
 
-              <div>
-                <input
-                  type="email"
-                  placeholder="Email Address"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full bg-gray-50/50 border border-gray-200 rounded-lg px-3.5 py-2.5 text-xs font-medium text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#ff6600] focus:bg-white transition-all shadow-inner"
-                />
-              </div>
+                  <span className="mb-3.5 inline-block rounded-[7px] border border-[rgba(255,102,0,0.35)] bg-[rgba(255,102,0,0.12)] px-[11px] py-[5px] text-[0.64rem] font-extrabold uppercase tracking-[0.12em] text-[#ff6600]">
+                    {item.month}
+                  </span>
 
-              <div>
-                <input
-                  type="tel"
-                  placeholder="Phone Number"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  required
-                  className="w-full bg-gray-50/50 border border-gray-200 rounded-lg px-3.5 py-2.5 text-xs font-medium text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#ff6600] focus:bg-white transition-all shadow-inner"
-                />
-              </div>
+                  <h3 className="mb-2 text-base font-extrabold">
+                    {item.title}
+                  </h3>
 
-              <div className="pt-1">
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">
-                  Choose Time Slot
-                </label>
+                  <p className="text-[0.83rem] text-[#9aa5b8]">
+                    {item.description}
+                  </p>
+
+                  <div className="mt-4 flex gap-2">
+                    {item.tools.map((tool) => (
+                      <span
+                        key={tool}
+                        className="rounded-[7px] border border-white/[0.08] bg-[rgba(10,14,22,0.5)] px-2.5 py-1 text-[0.68rem] font-bold text-[#9aa5b8]"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+          <div className="mt-10 flex justify-center">
+  <a
+    href="/brochure-da.pdf"
+    download="DNDC-Data-Analytics-Brochure.pdf"
+    className="group inline-flex items-center gap-3 rounded-xl border border-[#ff6600] bg-[rgba(255,102,0,0.10)] px-6 py-3.5 text-[0.82rem] font-extrabold uppercase tracking-[0.06em] text-[#ff6600] transition-all duration-300 hover:-translate-y-1 hover:bg-[#ff6600] hover:text-white hover:shadow-[0_12px_30px_rgba(255,102,0,0.3)]"
+  >
+    <i className="fa-solid fa-download transition-transform duration-300 group-hover:-translate-y-0.5" />
+    Download Brochure
+  </a>
+</div>
+        </section>
+
+        {/* ===================================================
+    OUR MENTORS
+    =================================================== */}
+
+<section
+  id="mentors-section"
+  className="relative overflow-hidden border-y border-white/[0.08] bg-[#0b0f17] py-[80px] max-sm:py-14"
+>
+  {/* Ambient background glow */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute left-1/2 top-[-180px] h-[500px] w-[700px] -translate-x-1/2 rounded-full opacity-20 blur-[120px]"
+    style={{
+      background:
+        "radial-gradient(circle, rgba(255,102,0,0.5), transparent 65%)",
+    }}
+  />
+
+  <div className="relative z-10 mx-auto max-w-[1160px] px-5">
+
+    {/* SECTION HEADER */}
+    <div
+      data-reveal
+      className="mx-auto mb-14 max-w-[700px] text-center opacity-0 transition-all duration-700 max-sm:mb-10"
+      
+    >
+      <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(255,102,0,0.35)] bg-[rgba(255,102,0,0.1)] px-4 py-1.5 text-[0.66rem] font-extrabold uppercase tracking-[0.18em] text-[#ff6600]">
+        <span
+          className="h-1.5 w-1.5 rounded-full bg-[#ff6600]"
+          style={{
+            animation: "dndc-blink 1.6s ease-in-out infinite",
+          }}
+        />
+        Our Mentors
+      </span>
+
+      <h2 className="mentor-heading mt-4 text-[clamp(1.9rem,4vw,2.8rem)] font-extrabold leading-[1.1] tracking-[-0.025em]">
+        Learn From{" "}
+        <span className="text-[#ff6600]">People Who Build.</span>
+      </h2>
+
+      <p className="mx-auto mt-4 max-w-[600px] text-[0.92rem] leading-relaxed text-[#9aa5b8]">
+        Get practical guidance from experienced mentors who turn complex
+        concepts into real-world skills.
+      </p>
+
+      <div className="mx-auto mt-5 h-[3px] w-12 rounded-full bg-[#ff6600]" />
+    </div>
+
+    {/* MENTOR CARDS */}
+    <div className="grid grid-cols-1 gap-7 lg:grid-cols-2">
+
+      {mentors.map((mentor, index) => (
+        <article
+          key={mentor.name}
+          data-reveal
+          className="mentor-card group relative overflow-hidden rounded-[26px] border border-white/[0.08] bg-[rgba(20,26,41,0.82)] shadow-[0_20px_60px_rgba(0,0,0,0.3)] opacity-0 transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-3 hover:scale-[1.015] hover:rotate-[-0.4deg] hover:border-[rgba(255,102,0,0.5)] hover:shadow-[0_30px_80px_rgba(255,102,0,0.16)]"
+          style={{
+            transitionDelay: `${index * 180}ms`,
+          }}
+        >
+
+          {/* Animated orange border glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[26px] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            style={{
+              background:
+                "linear-gradient(135deg, rgba(255,102,0,0.35), transparent 35%, transparent 65%, rgba(255,102,0,0.18))",
+            }}
+          />
+
+          {/* CARD CONTENT */}
+          <div className="relative grid min-h-[390px] grid-cols-1 md:grid-cols-[0.9fr_1.1fr]">
+
+            {/* IMAGE SIDE */}
+            <div className="relative min-h-[330px] overflow-hidden md:min-h-full">
+
+              {/* Image glow */}
+              <div
                 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {[
-                    { id: "11-1", label: "11AM - 1PM" },
-                    { id: "1-4", label: "1PM - 4PM" },
-                    { id: "4-7", label: "4PM - 7PM" }
-                  ].map((slot) => (
-                    <label 
-                      key={slot.id}
-                      className={`flex items-center justify-center space-x-2 border rounded-lg p-2.5 cursor-pointer transition-all ${
-                        formData.slot === slot.id 
-                          ? "border-[#ff6600] bg-orange-50/40 font-bold text-[#ff6600] shadow-sm" 
-                          : "border-gray-200 bg-white hover:bg-gray-50 text-gray-700 font-medium"
-                      }`}
+ className="mentor-card group relative overflow-hidden rounded-[26px] border border-white/[0.08] bg-[rgba(20,26,41,0.82)] shadow-[0_20px_60px_rgba(0,0,0,0.3)] opacity-0 transition-all duration-700 hover:-translate-y-3 hover:scale-[1.015] hover:border-[rgba(255,102,0,0.5)] hover:shadow-[0_30px_80px_rgba(255,102,0,0.16)]"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(255,102,0,0.8), transparent 65%)",
+                }}
+              />
+
+              <img
+  src={mentor.image}
+  alt={mentor.name}
+  className="mentor-image absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.08]"
+/>
+
+              {/* Dark image gradient */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f17] via-transparent to-transparent opacity-80" />
+
+              {/* Orange vertical accent */}
+              <div className="absolute bottom-0 left-0 top-0 w-1 bg-gradient-to-b from-transparent via-[#ff6600] to-transparent opacity-70" />
+
+              {/* Experience badge */}
+              <div className="absolute bottom-5 left-5 flex items-center gap-3 rounded-2xl border border-white/[0.12] bg-[#0b0f17]/85 px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-xl">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[rgba(255,102,0,0.14)] text-[#ff6600]">
+                  <i className="fa-solid fa-briefcase" />
+                </div>
+
+                <div>
+                  <div className="text-[1rem] font-extrabold text-[#eef2f8]">
+                    {mentor.experience}
+                  </div>
+
+                  <div className="text-[0.62rem] font-bold uppercase tracking-[0.08em] text-[#647084]">
+                    Experience
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating mentor icon */}
+              <div
+                className="mentor-icon absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-[14px] border border-white/[0.12] bg-[#0b0f17]/70 text-[#ff6600] backdrop-blur-xl transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110"
+              >
+                <i className={`${mentor.icon} text-lg`} />
+              </div>
+            </div>
+
+            {/* CONTENT SIDE */}
+            <div className="flex flex-col justify-center p-7 md:p-8">
+
+              {/* Role */}
+              <span className="mb-3 text-[0.66rem] font-extrabold uppercase tracking-[0.16em] text-[#ff6600]">
+                {mentor.role}
+              </span>
+
+              {/* Name */}
+              <h3 className="text-[clamp(1.5rem,3vw,2rem)] font-extrabold tracking-[-0.02em] text-[#eef2f8]">
+                {mentor.name}
+              </h3>
+
+              {/* Small accent */}
+              <div className="mt-3 h-[3px] w-10 rounded-full bg-[#ff6600] transition-all duration-500 group-hover:w-16" />
+
+              {/* Description */}
+              <p className="mt-5 text-[0.88rem] leading-[1.75] text-[#9aa5b8]">
+                {mentor.description}
+              </p>
+
+              {/* Expertise */}
+              <div className="mt-6">
+                <span className="mb-3 block text-[0.62rem] font-extrabold uppercase tracking-[0.15em] text-[#647084]">
+                  Expertise
+                </span>
+
+                <div className="flex flex-wrap gap-2">
+                  {mentor.expertise.map((skill) => (
+                    <span
+                      key={skill}
+                      className="mentor-skill rounded-full border border-white/[0.08] bg-[rgba(10,14,22,0.65)] px-3 py-1.5 text-[0.68rem] font-bold text-[#c4ccda] transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:border-[rgba(255,102,0,0.45)] hover:bg-[rgba(255,102,0,0.1)] hover:text-[#ff6600]"
                     >
-                      <input
-                        type="radio"
-                        name="slot"
-                        value={slot.id}
-                        checked={formData.slot === slot.id}
-                        onChange={handleChange}
-                        className="h-3.5 w-3.5 text-[#ff6600] border-gray-300 focus:ring-[#ff6600] accent-[#ff6600]"
-                      />
-                      <span className="text-[11px] whitespace-nowrap">{slot.label}</span>
-                    </label>
+                      {skill}
+                    </span>
                   ))}
                 </div>
               </div>
 
-              <button 
-                type="submit"
-                className="w-full bg-[#ff6600] hover:bg-[#e05a00] text-white font-black text-xs py-3.5 rounded-lg shadow-md shadow-orange-500/10 transition-all active:scale-[0.99] mt-2 uppercase tracking-wider"
-              >
-                Register Now
-              </button>
-            </form>
-          </div>
+              {/* Bottom line */}
+              <div className="mt-7 flex items-center gap-2 border-t border-white/[0.07] pt-4">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#2ee59d]" />
 
-        </div>
-      </section>
-
-      {/* STATS & AI FUTURE SECTION */}
-      <section className="bg-slate-50/60 border-t border-b border-gray-100 py-8 lg:py-16 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          
-          {/* STATS STRIP CONTAINER */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center border-b border-gray-200 pb-8 mb-8">
-            <div className="px-2">
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#ff6600]">6 months</h3>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mt-2">Intensive job bootcamp</p>
-            </div>
-            <div className="px-2 border-l border-gray-200">
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-gray-950">12 LPA</h3>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mt-2">Highest CTC in placements</p>
-            </div>
-            <div className="px-2 border-l border-gray-200">
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-gray-950">68% avg hike</h3>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mt-2">After program completion</p>
-            </div>
-            <div className="px-2 border-l border-gray-200">
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#ff6600]">2000+</h3>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mt-2">Students enrolled</p>
-            </div>
-          </div>
-
-          {/* AI VALUE PROPOSITION GRID CONTAINER */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            
-            {/* LEFT COLUMN */}
-            <div className="lg:col-span-7 flex flex-col space-y-4">
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-gray-950 tracking-tight leading-tight">
-                AI is redefining the <span className="text-[#ff6600] relative inline-block">future of jobs<span className="absolute left-0 bottom-0.5 w-full h-1 bg-[#ff6600]/20 rounded"></span></span>
-              </h2>
-              
-              <div className="space-y-4 pt-1">
-                <div className="flex items-start space-x-3 border-b border-gray-100 pb-3">
-                  <div className="mt-1 flex-shrink-0 w-4 h-4 rounded-full bg-orange-100 flex items-center justify-center">
-                    <div className="w-2 h-2 rounded-full bg-[#ff6600]"></div>
-                  </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-gray-950">1.4M+ Global Data Analytics Openings</h4>
-                    <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mt-1">
-                      Cross-industry demand for professionals equipped to break down big data streams using predictive modern tooling solutions.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-3 border-b border-gray-100 pb-3">
-                  <div className="mt-1 flex-shrink-0 w-4 h-4 rounded-full bg-orange-100 flex items-center justify-center">
-                    <div className="w-2 h-2 rounded-full bg-[#ff6600]"></div>
-                  </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-gray-950">75% of Analytics Workflows Mandate AI</h4>
-                    <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mt-1">
-                      Enterprise tech infrastructures are systematically shifting parameters, demanding engineers adept at deploying Generative AI frameworks.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-3">
-                  <div className="mt-1 flex-shrink-0 w-4 h-4 rounded-full bg-orange-100 flex items-center justify-center">
-                    <div className="w-2 h-2 rounded-full bg-[#ff6600]"></div>
-                  </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-gray-950">40% Core Pipeline Task Automation</h4>
-                    <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mt-1">
-                      Routine preprocessing, automated documentation, and code script extraction are being offloaded onto machine environments.
-                    </p>
-                  </div>
-                </div>
+                <span className="text-[0.66rem] font-bold uppercase tracking-[0.08em] text-[#647084]">
+                  Practical • Industry Focused • Hands-On
+                </span>
               </div>
             </div>
-
-            {/* RIGHT COLUMN */}
-            <div className="lg:col-span-5 bg-white border border-gray-100 rounded-xl p-5 sm:p-6 shadow-lg shadow-gray-200/50 relative group hover:border-orange-200/80 transition-all duration-300">
-              <div className="mb-4">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400 block">AI skills demand in job market</span>
-                <h3 className="text-lg sm:text-xl font-black text-gray-950 mt-1">
-                  80% increase <span className="text-[#ff6600]">in 3 years</span>
-                </h3>
-                <div className="w-12 h-0.5 bg-[#ff6600] mt-1 rounded-full transition-all duration-300 group-hover:w-20"></div>
-              </div>
-
-              {/* Chart */}
-              <div className="relative h-40 flex items-end justify-between gap-4 pt-4 border-b border-gray-200/80 px-2">
-                <div className="absolute inset-x-0 top-0 border-t border-dashed border-gray-100"></div>
-                <div className="absolute inset-x-0 top-1/3 border-t border-dashed border-gray-100"></div>
-                <div className="absolute inset-x-0 top-2/3 border-t border-dashed border-gray-100"></div>
-
-                <div className="flex flex-col items-center flex-1 z-10 group/bar">
-                  <div className="w-full bg-gray-50/80 border border-gray-200 rounded-t-lg h-12 transition-all duration-300 relative flex justify-center">
-                    <span className="absolute -top-6 text-[10px] font-bold text-gray-400 opacity-0 group-hover/bar:opacity-100 transition-opacity">25%</span>
-                  </div>
-                  <span className="text-[10px] font-bold text-gray-400 mt-2">2024</span>
-                </div>
-
-                <div className="flex flex-col items-center flex-1 z-10 group/bar">
-                  <div className="w-full bg-gray-100/80 border border-gray-200 rounded-t-lg h-24 transition-all duration-300 relative flex justify-center">
-                    <span className="absolute -top-6 text-[10px] font-bold text-gray-400 opacity-0 group-hover/bar:opacity-100 transition-opacity">50%</span>
-                  </div>
-                  <span className="text-[10px] font-bold text-gray-400 mt-2">2025</span>
-                </div>
-
-                <div className="flex flex-col items-center flex-1 z-10 group/bar">
-                  <div className="w-full bg-gradient-to-t from-[#ff6600] to-orange-400 rounded-t-lg h-32 transition-all duration-500 shadow-md shadow-orange-500/20 relative flex justify-center">
-                    <span className="absolute -top-6 text-[11px] font-black text-[#ff6600]">80%</span>
-                  </div>
-                  <span className="text-[10px] font-black text-gray-900 mt-2">2026</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* INDUSTRY INSIGHTS VIDEO SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 relative z-10">
-        <div className="bg-white border border-gray-100 rounded-2xl shadow-xl shadow-gray-200/50 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 w-full aspect-video rounded-xl overflow-hidden bg-gray-950 shadow-md relative">
-            <iframe
-              className="w-full h-full absolute inset-0"
-              src="https://www.youtube.com/embed/cX5NQFTCX-k"
-              title="Importance of AI/ML in Data Analytics"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            ></iframe>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col space-y-4">
-            <div className="inline-flex items-center space-x-2 bg-orange-50 border border-orange-200 text-[#ff6600] px-3 py-1 rounded-full text-[11px] font-bold w-fit shadow-sm">
-              <span>INDUSTRY INSIGHTS</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-gray-950 tracking-tight leading-tight">
-              Mastering modern fundamentals is key to becoming a successful <span className="text-[#ff6600] relative inline-block">AI/ML Engineer<span className="absolute left-0 bottom-0.5 w-full h-1 bg-[#ff6600]/20 rounded"></span></span>
+          {/* Hover shine */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-[120%] top-0 h-full w-[70%] rotate-[15deg] bg-gradient-to-r from-transparent via-white/[0.07] to-transparent transition-all duration-[900ms] group-hover:left-[140%]"
+          />
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+        {/* ===================================================
+            AUDIENCE
+            =================================================== */}
+
+        <section
+          id="audience-section"
+          className="mx-auto max-w-[1160px] px-5 py-[70px] max-sm:px-4 max-sm:py-12"
+        >
+          <div
+            data-reveal
+            className="mx-auto mb-11 max-w-[620px] text-center opacity-0 transition-all duration-700 max-sm:mb-[30px]"
+            // style={{ transform: "translateY(28px)" }}
+          >
+            <span className="text-[0.66rem] font-extrabold uppercase tracking-[0.16em] text-[#647084]">
+              Is This For You?
+            </span>
+
+            <h2 className="mt-1.5 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold">
+              Built For <span className="text-[#ff6600]">People Like You</span>
             </h2>
-            <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-              Discover why static traditional data processing models are no longer sufficient. Industry experts break down why deploying modern automation architectures, prompt tuning, and scalable pipelines give engineers a massive structural advantage in competitive job markets.
-            </p>
-            <button 
-              onClick={() => document.getElementById("registration-form")?.scrollIntoView({ behavior: "smooth" })}
-              className="text-xs sm:text-sm font-black text-[#ff6600] uppercase tracking-wider text-left hover:text-[#e05a00] flex items-center pt-2 group focus:outline-none"
+
+            <div className="mx-auto mt-3.5 h-[3px] w-12 rounded-sm bg-[#ff6600]" />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {audiences.map((audience) => (
+              <article
+                key={audience.number}
+                data-reveal
+                className="group rounded-2xl border border-white/[0.08] bg-[rgba(22,28,42,0.72)] p-[22px_20px] opacity-0 transition-all duration-700 hover:-translate-y-1.5 hover:scale-[1.015] hover:border-[rgba(255,102,0,0.35)]"
+                style={{ transform: "translateY(28px)" }}
+              >
+                <span className="mb-3 inline-flex h-[34px] w-[34px] items-center justify-center rounded-[10px] border border-[rgba(255,102,0,0.35)] bg-[rgba(255,102,0,0.12)] text-[0.76rem] font-extrabold text-[#ff6600] transition-all duration-200 group-hover:rotate-12 group-hover:bg-[#ff6600] group-hover:text-white">
+                  {audience.number}
+                </span>
+
+                <h3 className="text-[0.92rem] font-extrabold">
+                  {audience.title}
+                </h3>
+
+                <p className="mt-1.5 text-[0.8rem] text-[#9aa5b8]">
+                  {audience.description}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div
+            data-reveal
+            className="mt-8 flex flex-wrap items-center justify-between gap-[18px] rounded-2xl border border-[rgba(255,102,0,0.35)] bg-gradient-to-br from-[rgba(255,102,0,0.1)] to-[rgba(255,102,0,0.03)] px-[26px] py-[22px] opacity-0 transition-all duration-700 max-sm:flex-col max-sm:text-center"
+            style={{ transform: "translateY(28px)" }}
+          >
+            <div>
+              <h4 className="text-[0.92rem] font-extrabold">
+                Not sure if this course fits your background?
+              </h4>
+
+              <p className="text-[0.8rem] text-[#9aa5b8]">
+                Talk to our advisors — get instant, honest guidance for free.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={scrollToForm}
+              onMouseDown={spawnRipple}
+              className="group relative overflow-hidden inline-flex items-center justify-center gap-1.5 rounded-xl border-0 bg-gradient-to-br from-[#ff6600] to-[#ff8a3d] px-6 py-3.5 text-[0.8rem] font-extrabold uppercase tracking-[0.06em] text-white shadow-[0_8px_24px_rgba(255,102,0,0.28)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(255,102,0,0.4)] active:scale-[0.97] max-sm:w-full"
             >
-              Claim Your Free Spot Now 
-              <span className="transform translate-x-1 group-hover:translate-x-2 transition-transform duration-150 ml-1">→</span>
+              Talk To Us — Free
+              <i className="fa-solid fa-arrow-right transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 6-MONTH CURRICULUM ROADMAP */}
-      <section className="bg-slate-50/60 border-t border-b border-gray-100 py-8 lg:py-16 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="text-center max-w-xl mx-auto mb-8 lg:mb-12">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400 block">Learning Path</span>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-gray-950 tracking-tight mt-1">
-              Your 6-Month <span className="text-[#ff6600]">Curriculum Roadmap</span>
-            </h2>
-            <div className="w-12 h-0.5 bg-[#ff6600] mx-auto mt-2 rounded-full"></div>
-          </div>
+        {/* ===================================================
+            URGENCY
+            =================================================== */}
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
-            <div className="bg-white border border-gray-100 rounded-xl p-5 shadow-lg shadow-gray-200/40 relative group hover:border-orange-200 transition-all duration-200">
-              <span className="absolute top-4 right-4 text-3xl font-black text-orange-100 group-hover:text-orange-200 transition-colors">01</span>
-              <div className="bg-orange-50 text-[#ff6600] font-bold text-[10px] uppercase tracking-widest px-2.5 py-1 rounded w-fit mb-3">
-                Months 1 - 2
-              </div>
-              <h3 className="text-sm sm:text-base font-bold text-gray-950">Data Core Fundamentals</h3>
-              <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mt-2">
-                Master advanced Excel operations, foundational SQL indexing, querying databases, and structured data clearing mechanics.
-              </p>
-            </div>
+        <section
+          id="urgency-section"
+          className="border-y border-white/[0.08] bg-[rgba(15,21,34,0.55)] py-[70px] max-sm:py-12"
+        >
+          <div className="mx-auto max-w-[1160px] px-5">
+            <div
+              data-reveal
+              className="mx-auto max-w-[860px] rounded-[22px] border border-[rgba(255,102,0,0.35)] bg-[#141a29] p-8 shadow-[0_20px_60px_rgba(255,102,0,0.06)] opacity-0 transition-all duration-700 max-sm:rounded-[18px] max-sm:p-[24px_18px]"
+              style={{ transform: "translateY(28px)" }}
+            >
+              <div className="mb-[26px] text-center">
+                <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[rgba(255,77,94,0.35)] bg-[rgba(255,77,94,0.1)] px-3.5 py-1.5 text-[0.66rem] font-extrabold uppercase tracking-[0.12em] text-[#ff4d5e]">
+                  <span className="relative h-2 w-2 rounded-full bg-[#ff4d5e]">
+                    <span
+                      className="absolute -inset-1 rounded-full border-2 border-[#ff4d5e]"
+                      style={{
+                        animation:
+                          "dndc-ping 1.6s cubic-bezier(0,0,0.2,1) infinite",
+                      }}
+                    />
+                  </span>
+                  Live Batch Status
+                </span>
 
-            <div className="bg-white border border-gray-100 rounded-xl p-5 shadow-lg shadow-gray-200/40 relative group hover:border-orange-200 transition-all duration-200">
-              <span className="absolute top-4 right-4 text-3xl font-black text-orange-100 group-hover:text-orange-200 transition-colors">02</span>
-              <div className="bg-orange-50 text-[#ff6600] font-bold text-[10px] uppercase tracking-widest px-2.5 py-1 rounded w-fit mb-3">
-                Months 3 - 4
-              </div>
-              <h3 className="text-sm sm:text-base font-bold text-gray-950">Programming & BI Modeling</h3>
-              <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mt-2">
-                Dive deep into Python logic infrastructure, data cleaning arrays, and building complex vector dashboards inside Power BI.
-              </p>
-            </div>
+                <h2 className="text-[clamp(1.3rem,3vw,1.8rem)] font-extrabold">
+                  Strict Limit:{" "}
+                  <span className="text-[#ff6600]">30 Seats Only</span> Per
+                  Batch
+                </h2>
 
-            <div className="bg-white border border-gray-100 rounded-xl p-5 shadow-lg shadow-gray-200/40 relative group hover:border-orange-200 transition-all duration-200">
-              <span className="absolute top-4 right-4 text-3xl font-black text-orange-100 group-hover:text-orange-200 transition-colors">03</span>
-              <div className="bg-orange-50 text-[#ff6600] font-bold text-[10px] uppercase tracking-widest px-2.5 py-1 rounded w-fit mb-3">
-                Months 5 - 6
-              </div>
-              <h3 className="text-sm sm:text-base font-bold text-gray-950">Gen AI & Capstone Portfolios</h3>
-              <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mt-2">
-                Deploy advanced LLM prompts, automate analytical jobs via APIs, and complete end-to-end placement placement pipelines.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* TARGET AUDIENCE HIGHLIGHTS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-16 relative z-10 w-full">
-        <div className="text-center max-w-xl mx-auto mb-8 lg:mb-12">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400 block">Eligibility Framework</span>
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-gray-950 tracking-tight mt-1">
-            Is This Bootcamp <span className="text-[#ff6600]">Right For You?</span>
-          </h2>
-          <div className="w-12 h-0.5 bg-[#ff6600] mx-auto mt-2 rounded-full"></div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {[
-            { title: "College Freshers", desc: "Final year students or recent graduates looking to launch a fast-growing career path straight away." },
-            { title: "Tech Professionals", desc: "Software engineers or system admins searching for modern AI upskilling paths to shift focus areas." },
-            { title: "Non-Tech Switchers", desc: "Professionals from sales, HR, or finance sectors wanting a smooth path into core data systems." },
-            { title: "Business Analysts", desc: "Domain analysts looking to integrate programmatic automation into manual spreadsheets and work streams." }
-          ].map((profile, index) => (
-            <div key={index} className="bg-white border border-gray-100 rounded-xl p-5 hover:shadow-xl hover:shadow-gray-200/50 hover:border-orange-200 transition-all duration-300 flex flex-col justify-between group">
-              <div>
-                <div className="w-8 h-8 rounded-lg bg-orange-50 border border-orange-100 flex items-center justify-center text-xs font-black text-[#ff6600] mb-3 group-hover:bg-[#ff6600] group-hover:text-white transition-all duration-200">
-                  0{index + 1}
-                </div>
-                <h3 className="text-xs sm:text-sm font-bold text-gray-950 tracking-tight">{profile.title}</h3>
-                <p className="text-gray-600 text-xs mt-2 leading-relaxed">{profile.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-10 bg-orange-50/50 border border-orange-100 rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <h4 className="text-xs sm:text-sm font-bold text-gray-950">Not sure if your academic background matches analytics prerequisites?</h4>
-            <p className="text-gray-500 text-xs mt-0.5">Connect with our primary placement program advisors for instant feedback.</p>
-          </div>
-          <button
-            onClick={() => document.getElementById("registration-form")?.scrollIntoView({ behavior: "smooth" })}
-            className="bg-[#ff6600] hover:bg-[#e05a00] text-white text-xs font-black uppercase tracking-wider px-5 py-3 rounded-lg shadow-sm shadow-orange-500/10 active:scale-95 transition-all whitespace-nowrap"
-          >
-            Claim Your Free Spot Now →
-          </button>
-        </div>
-      </section>
-
-    {/* URGENCY BATCH STATUS ALERT GRID - Updated Counter Configuration per image_cf79a7.png */}
-      <section className="bg-slate-50/60 border-t border-b border-gray-100 py-8 lg:py-14 relative overflow-hidden">
-        {/* Syncing identical background dot structure layer */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-          <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1.2px,transparent_1.2px)] [background-size:24px_24px] opacity-60"></div>
-          <div className="absolute top-1/4 -right-24 w-80 h-80 bg-gradient-to-tr from-[#ff6600]/10 to-transparent rounded-full blur-2xl animate-[pulse_6s_infinite_alternate]"></div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="bg-white border-2 border-orange-100 rounded-2xl p-6 sm:p-8 shadow-xl shadow-orange-500/[0.02] max-w-4xl mx-auto">
-            
-            {/* Header with Live Signal Alert */}
-            <div className="flex flex-col items-center text-center space-y-2 mb-6">
-              <div className="inline-flex items-center space-x-2 bg-red-50 border border-red-100 text-red-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
-                <span>Live Batch Status Update</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-black text-gray-950 tracking-tight">
-                Strict Limit: <span className="text-[#ff6600]">30 Seats Only</span> Per Cohort
-              </h2>
-              <p className="text-gray-500 text-xs sm:text-sm max-w-lg leading-relaxed">
-                To maintain premium classroom mentorship standards and provide dedicated 1-on-1 career assistance pipelines, we accept precisely 30 applicants.
-              </p>
-            </div>
-
-            {/* Dynamic Urgency Progress Indicator Block */}
-            <div className="bg-gray-50 rounded-xl p-4 sm:p-5 border border-gray-100 mb-6">
-              <div className="flex justify-between items-center text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
-                <span>Registration Allocation Progress</span>
-                <span className="text-red-600 font-black animate-pulse">5 / 30 SEATS CLAIMED</span>
-              </div>
-              
-              {/* Core Visual Progress Bar Tracker - Scaled to 16.6% matching 5/30 ratio */}
-              <div className="w-full bg-gray-200 h-3 rounded-full overflow-hidden p-0.5 border border-gray-100">
-                <div className="bg-gradient-to-r from-[#ff6600] to-orange-400 h-full rounded-full transition-all duration-1000 w-[16.6%] shadow-inner"></div>
-              </div>
-              
-              <div className="flex justify-between items-center mt-2.5 text-[10px] sm:text-xs font-semibold text-gray-400">
-                <span>Batch Launch Impending</span>
-                <span className="text-gray-900 font-bold">Hurry up 25 Spots Remaining</span>
-              </div>
-            </div>
-
-            {/* Urgent Target Matrix Indicators */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-b border-gray-100 pb-6 mb-6">
-              <div className="flex items-center space-x-3 bg-white p-3.5 border border-gray-100 rounded-xl">
-                <span className="text-base">⏳</span>
-                <div>
-                  <h4 className="text-xs font-bold text-gray-950">Application Freeze</h4>
-                  <p className="text-[11px] text-gray-500 mt-0.5">Closes as soon as seat 30 locks in</p>
-                </div>
+                <p className="mx-auto mt-2 max-w-[520px] text-[0.85rem] text-[#9aa5b8]">
+                  We keep batches small so every student gets personal
+                  attention and doubt-solving. Once 30 seats fill, admissions
+                  close.
+                </p>
               </div>
 
-              <div className="flex items-center space-x-3 bg-white p-3.5 border border-gray-100 rounded-xl">
-                <span className="text-base">👔</span>
-                <div>
-                  <h4 className="text-xs font-bold text-gray-950">Placement Pipeline</h4>
-                  <p className="text-[11px] text-gray-500 mt-0.5">Direct referral routes for early birds</p>
-                </div>
-              </div>
+              {/* PROGRESS */}
 
-              <div className="flex items-center space-x-3 bg-white p-3.5 border border-gray-100 rounded-xl">
-                <span className="text-base">🎯</span>
-                <div>
-                  <h4 className="text-xs font-bold text-gray-950">1-on-1 Review Syncs</h4>
-                  <p className="text-[11px] text-gray-500 mt-0.5">Guaranteed line review entry spots</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Instant Conversion Redirection Trigger */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <p className="text-gray-500 text-xs font-medium text-center sm:text-left">
-                Don't wait until next semester. Secure temporary demo slot access code instantly.
-              </p>
-              
-              <button
-                onClick={() => document.getElementById("registration-form")?.scrollIntoView({ behavior: "smooth" })}
-                className="w-full sm:w-auto bg-[#ff6600] hover:bg-[#e05a00] text-white text-xs font-black uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-md shadow-orange-500/20 active:scale-[0.98] transition-all whitespace-nowrap"
+              <div
+                ref={progressRef}
+                className="mb-6 rounded-[14px] border border-white/[0.08] bg-[rgba(10,14,22,0.6)] px-5 py-[18px]"
               >
-                Lock In Your Spot Now →
-              </button>
-            </div>
+                <div className="mb-2.5 flex justify-between gap-3 text-[0.7rem] font-extrabold uppercase tracking-[0.08em] text-[#9aa5b8]">
+                  <span>Seats Filling Fast</span>
 
-          </div>
-        </div>
-      </section>
-{/* UNIFIED PREMIUM MODERN FAQ SECTION - No external component required */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 relative z-10 w-full border-t border-gray-100">
-        <div className="text-center max-w-xl mx-auto mb-10 lg:mb-14">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400 block">Have Questions?</span>
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-gray-950 tracking-tight mt-1">
-            Frequently Asked <span className="text-[#ff6600]">Questions</span>
-          </h2>
-          <div className="w-12 h-0.5 bg-[#ff6600] mx-auto mt-2 rounded-full"></div>
-        </div>
+                  <span
+                    className="text-[#ff4d5e]"
+                    style={{
+                      animation: "dndc-blink 1.6s ease-in-out infinite",
+                    }}
+                  >
+                    21 / 30 CLAIMED
+                  </span>
+                </div>
 
-        {/* Accordion List Wrapper */}
-        <div className="space-y-3">
-          {[
-            {
-              q: "What are the core prerequisites required to join this program?",
-              a: "There are absolute zero strict technical prerequisites to get started. Our curriculum starts completely from scratch, handling data core fundamentals (Advanced Excel and SQL basics) before moving into programming or generative frameworks."
-            },
-            {
-              q: "How will the 1-on-1 placement assistance pipeline operate?",
-              a: "Once you enter Month 5, you receive direct access to dedicated career assistance mentors. They will work through standard mock technical testing reviews, reconstruct your optimization portfolios, and open direct referral channels into our corporate hiring network partners."
-            },
-            {
-              q: "Is this bootcamp strictly live, or are recordings provided?",
-              a: "All interactive sessions are conducted 100% live to ensure deep engagement and instant debugging support. However, high-definition recordings of every session are uploaded directly to your training dashboard immediately after class for lifetime review access."
-            },
-            {
-              q: "Will I receive an official industry certification upon finishing?",
-              a: "Yes. Upon completing your final capstone model optimization projects and passing your evaluation syncs, you will be issued a verified Data Analytics & AI Engineering Certificate from DNDC Institute to showcase on LinkedIn and resumes."
-            },
-            {
-              q: "How do I secure my slot code after booking a free session?",
-              a: "Once you tap the 'Book Your FREE Demo' or 'Request Callback' triggers, our primary system locks in your temporary access routing. A cohort manager will connect over your chosen time slot window to share your direct live access credentials."
-            }
-          ].map((faq, index) => {
-            // Using a local custom state handle array tracker pattern to manage open states dynamically inside a single file loop
-            const [localOpen, setLocalOpen] = useState(false);
-            
-            return (
-              <div key={index} className="bg-white border border-gray-100 rounded-xl shadow-sm hover:border-orange-200 transition-all duration-200 overflow-hidden">
+                <div className="h-3 w-full overflow-hidden rounded-full bg-white/[0.07]">
+                  <div
+                    className="relative h-full rounded-full bg-gradient-to-r from-[#ff6600] to-[#ffa04d] shadow-[0_0_14px_rgba(255,102,0,0.5)] transition-all duration-[1400ms]"
+                    style={{
+                      width: progressVisible ? "70%" : "0%",
+                    }}
+                  >
+                    <span
+                      className="absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%)",
+                        animation: "dndc-shine 2.4s linear infinite",
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-2.5 flex justify-between gap-3 text-[0.72rem] font-semibold text-[#647084]">
+                  <span>Batch starts soon</span>
+                  <span className="font-extrabold text-[#eef2f8]">
+                    Only 9 seats remaining
+                  </span>
+                </div>
+              </div>
+
+              {/* URGENCY POINTS */}
+
+              <div className="mb-[22px] grid grid-cols-1 gap-3 border-b border-white/[0.08] pb-6 lg:grid-cols-3">
+                {urgencyPoints.map((point) => (
+                  <div
+                    key={point.title}
+                    className="flex items-center gap-3 rounded-[13px] border border-white/[0.08] bg-[rgba(10,14,22,0.5)] p-3.5"
+                  >
+                    <i
+                      className={`${point.icon} shrink-0 text-[1.05rem] text-[#ff6600]`}
+                    />
+
+                    <div>
+                      <h4 className="text-[0.78rem] font-extrabold">
+                        {point.title}
+                      </h4>
+
+                      <p className="text-[0.7rem] text-[#647084]">
+                        {point.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* CTA */}
+
+              <div className="flex flex-wrap items-center justify-between gap-4 max-sm:flex-col max-sm:text-center">
+                <p className="text-[0.82rem] text-[#9aa5b8]">
+                  Don't wait for the next batch. Book your free demo now.
+                </p>
+
                 <button
                   type="button"
-                  onClick={() => setLocalOpen(!localOpen)}
-                  className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 focus:outline-none"
+                  onClick={scrollToForm}
+                  onMouseDown={spawnRipple}
+                  className="group relative overflow-hidden inline-flex items-center justify-center gap-1.5 rounded-xl border-0 bg-gradient-to-br from-[#ff6600] to-[#ff8a3d] px-6 py-3.5 text-[0.8rem] font-extrabold uppercase tracking-[0.06em] text-white shadow-[0_8px_24px_rgba(255,102,0,0.28)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(255,102,0,0.4)] active:scale-[0.97] max-sm:w-full"
                 >
-                  <span className="text-xs sm:text-sm font-bold text-gray-950 tracking-tight">
-                    {faq.q}
-                  </span>
-                  <span className={`text-base font-bold text-[#ff6600] transform transition-transform duration-200 shrink-0 ${localOpen ? "rotate-45" : ""}`}>
-                    ＋
-                  </span>
+                  Lock In Your Seat
+                  <i className="fa-solid fa-arrow-right transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
-                
-                <div className={`transition-all duration-300 ease-in-out overflow-hidden ${localOpen ? "max-h-40 border-t border-gray-50" : "max-h-0"}`}>
-                  <p className="px-5 py-4 text-gray-600 text-xs sm:text-sm leading-relaxed bg-slate-50/40">
-                    {faq.a}
-                  </p>
-                </div>
               </div>
-            );
-          })}
-        </div>
-      </section>
-      {/* PREMIUM PINNED STICKY FOOTER - Properly aligned and spaced layout matching image_c1625b.png */}
-      <footer className="fixed bottom-0 inset-x-0 z-50 bg-white/90 backdrop-blur-md border-t shadow-[0_-4px_20px_rgba(0,0,0,0.15)] backdrop-blur-sm bg-opacity-95">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          
-          {/* Left Area Content Info block wrapper */}
-          <div className="flex items-center space-x-3.5">
-            <div className="w-10 h-10 rounded-xl bg-gray-800 border border-gray-700/50 flex items-center justify-center text-[#ff6600] shadow-inner flex-shrink-0">
-              <svg className="w-5 h-5 animate-[pulse_1.5s_infinite]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
             </div>
-            
-            <div className="leading-tight">
-              <span className="block text-[10px] font-black text-gray-400 uppercase tracking-widest">Limited offer</span>
-              <p className="text-xs sm:text-sm font-black text-gray-100 tracking-tight mt-0.5">
-                Webinar • <span className="line-through text-gray-500 font-medium decoration-1">₹499</span> <span className="text-green-500 font-black ml-1">FREE</span>
+          </div>
+        </section>
+
+        {/* ===================================================
+            FAQ
+            =================================================== */}
+
+        <section
+          id="faq-section"
+          className="mx-auto max-w-[800px] px-5 py-[70px] max-sm:px-4 max-sm:py-12"
+        >
+          <div
+            data-reveal
+            className="mx-auto mb-11 max-w-[620px] text-center opacity-0 transition-all duration-700 max-sm:mb-[30px]"
+            style={{ transform: "translateY(28px)" }}
+          >
+            <span className="text-[0.66rem] font-extrabold uppercase tracking-[0.16em] text-[#647084]">
+              Have Questions?
+            </span>
+
+            <h2 className="mt-1.5 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold">
+              Frequently Asked{" "}
+              <span className="text-[#ff6600]">Questions</span>
+            </h2>
+
+            <div className="mx-auto mt-3.5 h-[3px] w-12 rounded-sm bg-[#ff6600]" />
+          </div>
+
+          <div
+            data-reveal
+            className="flex flex-col gap-3 opacity-0 transition-all duration-700"
+            style={{ transform: "translateY(28px)" }}
+          >
+            {faqs.map((faq) => (
+              <details
+                key={faq.question}
+                className="group overflow-hidden rounded-[14px] border border-white/[0.08] bg-[rgba(22,28,42,0.72)] transition-all duration-200 hover:border-[rgba(255,102,0,0.35)]"
+              >
+                <summary className="flex cursor-pointer select-none items-center justify-between gap-3.5 px-5 py-[17px] text-[0.88rem] font-bold">
+                  <span>{faq.question}</span>
+
+                  <span className="faq-plus shrink-0 text-[1.25rem] font-bold leading-none text-[#ff6600] transition-transform duration-300 group-hover:scale-125">
+                    +
+                  </span>
+                </summary>
+
+                <p className="faq-answer px-5 pb-[18px] text-[0.83rem] text-[#9aa5b8]">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* ===================================================
+            FOOTER
+            =================================================== */}
+
+        <footer className="border-t border-white/[0.08] py-[26px]">
+          <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-2.5 px-5 text-[0.78rem] text-[#647084] max-sm:justify-center max-sm:text-center">
+            <p>
+              © 2026{" "}
+              <a
+                href="https://dndc.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-[#ff6600] no-underline"
+              >
+                DNDC
+              </a>{" "}
+              — Data Analytics Fast-Track Program
+            </p>
+
+            <p className="tracking-[0.06em]">
+              Excel • SQL • Power BI • Python • ETL
+            </p>
+          </div>
+        </footer>
+      </main>
+
+      {/* =====================================================
+          STICKY CTA
+          ===================================================== */}
+
+      <div className="dndc-cta-rise fixed bottom-0 left-0 right-0 z-[90] border-t border-[rgba(255,102,0,0.35)] bg-[rgba(13,18,28,0.92)] shadow-[0_-8px_30px_rgba(0,0,0,0.45)] backdrop-blur-[14px]">
+        <div className="mx-auto flex h-[72px] max-w-[1160px] items-center justify-between gap-3.5 px-5">
+          <div className="flex items-center gap-3">
+            <div
+              className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[rgba(255,102,0,0.35)] bg-[rgba(255,102,0,0.12)] text-[1.05rem] text-[#ff6600]"
+              style={{
+                animation: "dndc-flame-pulse 1.6s ease-in-out infinite",
+              }}
+            >
+              <i className="fa-solid fa-fire" />
+            </div>
+
+            <div>
+              <span className="block text-[0.62rem] font-extrabold uppercase tracking-[0.12em] text-[#647084]">
+                Limited Offer
+              </span>
+
+              <p className="text-[0.9rem] font-extrabold leading-[1.3] max-sm:text-[0.8rem]">
+                <s className="text-[0.78rem] font-medium text-[#647084]">
+                  ₹45,000
+                </s>{" "}
+                <strong className="text-[#ff6600]">₹15,000</strong>{" "}
+                <span className="text-[0.74rem] font-bold text-[#2ee59d]">
+                  • Free Demo
+                </span>
               </p>
             </div>
           </div>
 
-          {/* Right Area Custom CTA trigger */}
           <button
-            onClick={() => document.getElementById("registration-form")?.scrollIntoView({ behavior: "smooth" })}
-            className="bg-[#ff6600] hover:bg-[#e05a00] text-white font-black text-xs sm:text-sm px-6 sm:px-8 py-3 rounded-xl shadow-lg shadow-orange-500/20 active:scale-95 transition-all uppercase tracking-wider whitespace-nowrap"
+            type="button"
+            onClick={scrollToForm}
+            onMouseDown={spawnRipple}
+            className="relative overflow-hidden inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xl border-0 bg-gradient-to-br from-[#ff6600] to-[#ff8a3d] px-6 py-3 text-[0.8rem] font-extrabold uppercase tracking-[0.06em] text-white shadow-[0_8px_24px_rgba(255,102,0,0.28)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(255,102,0,0.4)] active:scale-[0.97] max-sm:px-4 max-sm:py-[11px] max-sm:text-[0.7rem]"
           >
-            Book a seat
+            Book a Seat
           </button>
-
         </div>
-      </footer>
+      </div>
 
-      <div 
-        className={`fixed inset-0 z-[100] transition-all duration-300 ease-in-out ${
-          isDrawerOpen ? "visible pointer-events-auto" : "invisible pointer-events-none"
+      {/* =====================================================
+          DRAWER OVERLAY
+          ===================================================== */}
+
+      <div
+        className={`fixed inset-0 z-[100] bg-black/[0.65] backdrop-blur-[4px] transition-opacity duration-300 ${
+          isDrawerOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
+        }`}
+        onClick={closeDrawer}
+        aria-hidden={!isDrawerOpen}
+      />
+
+      {/* =====================================================
+          CALLBACK DRAWER
+          ===================================================== */}
+
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawer-title"
+        className={`fixed left-0 right-0 top-0 z-[101] max-h-[92vh] overflow-y-auto border-b-2 border-[rgba(255,102,0,0.35)] bg-[#141a29] px-5 pb-[26px] pt-[30px] shadow-[0_20px_60px_rgba(0,0,0,0.6)] transition-transform duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isDrawerOpen ? "translate-y-0" : "-translate-y-full"
         }`}
       >
-        {/* Dark Backdrop Overlay */}
-        <div 
-          className={`absolute inset-0 bg-black/50 transition-opacity duration-300 ${
-            isDrawerOpen ? "opacity-100" : "opacity-0"
-          }`}
-          onClick={() => setIsDrawerOpen(false)}
+        <button
+          type="button"
+          onClick={closeDrawer}
+          aria-label="Close"
+          className="absolute right-4 top-3.5 flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-[10px] border border-white/[0.08] bg-white/[0.06] text-[0.95rem] text-[#9aa5b8] transition-all hover:border-[#ff6600] hover:text-[#eef2f8]"
+        >
+          <i className="fa-solid fa-xmark" />
+        </button>
+
+        <div className="mx-auto max-w-[440px]">
+          <h3
+            id="drawer-title"
+            className="text-center text-[1.15rem] font-extrabold"
+          >
+            Request a Callback
+          </h3>
+
+          <p className="my-[6px] mb-[18px] text-center text-[0.78rem] text-[#9aa5b8]">
+            Enter your name &amp; pick a time — we'll message you on WhatsApp.
+          </p>
+
+          <label
+            htmlFor="drawer-name"
+            className="mb-2 mt-3.5 block text-[0.64rem] font-extrabold uppercase tracking-[0.12em] text-[#647084]"
+          >
+            Your Full Name
+          </label>
+
+          <input
+            type="text"
+            id="drawer-name"
+            placeholder="Enter your name"
+            value={drawerName}
+            onChange={(event) => setDrawerName(event.target.value)}
+            className="w-full rounded-xl border border-white/[0.08] bg-[rgba(10,14,22,0.6)] px-[15px] py-3 text-[0.86rem] font-medium text-[#eef2f8] outline-none transition-all placeholder:text-[#647084] focus:border-[#ff6600] focus:shadow-[0_0_0_3px_rgba(255,102,0,0.15)]"
+          />
+
+          <span className="mb-2 mt-3.5 block text-[0.64rem] font-extrabold uppercase tracking-[0.12em] text-[#647084]">
+  Course Mode
+</span>
+
+<div className="relative mb-[18px]">
+  <i className="fa-solid fa-graduation-cap pointer-events-none absolute left-[15px] top-1/2 z-10 -translate-y-1/2 text-[0.82rem] text-[#647084]" />
+
+  <select
+    value={drawerCourseMode}
+    onChange={(event) => setDrawerCourseMode(event.target.value)}
+    className="w-full cursor-pointer appearance-none rounded-xl border border-white/[0.08] bg-[rgba(10,14,22,0.6)] px-[15px] py-3 pl-[42px] pr-[40px] text-[0.86rem] font-medium text-[#eef2f8] outline-none transition-all focus:border-[#ff6600] focus:shadow-[0_0_0_3px_rgba(255,102,0,0.15)]"
+  >
+    <option value="" disabled className="bg-[#0b0f17] text-[#647084]">
+      Select Course Mode
+    </option>
+
+    <option value="Offline" className="bg-[#0b0f17] text-[#eef2f8]">
+      Offline Course
+    </option>
+
+    <option value="Online" className="bg-[#0b0f17] text-[#eef2f8]">
+      Online Course
+    </option>
+  </select>
+
+  <i className="fa-solid fa-chevron-down pointer-events-none absolute right-[15px] top-1/2 -translate-y-1/2 text-[0.7rem] text-[#647084]" />
+</div>
+
+          <button
+            type="button"
+            disabled={!drawerName.trim() || !drawerCourseMode}
+            onClick={sendWhatsAppRequest}
+            className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl border-0 py-[15px] text-[0.85rem] font-extrabold uppercase tracking-[0.06em] text-white transition-all ${
+              drawerName.trim() && drawerCourseMode
+                ? "cursor-pointer bg-gradient-to-br from-[#ff6600] to-[#ff8a3d] shadow-[0_8px_24px_rgba(255,102,0,0.28)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(255,102,0,0.4)] active:scale-[0.97]"
+                : "cursor-not-allowed bg-[#3a4356] shadow-none"
+            }`}
+          >
+            <i className="fa-brands fa-whatsapp" />
+            <span>Send Request on WhatsApp</span>
+          </button>
+        </div>
+      </div>
+
+      {/* =====================================================
+          TOAST
+          ===================================================== */}
+
+      <div
+        role="status"
+        aria-live="polite"
+        className={`fixed bottom-[90px] left-1/2 z-[120] flex max-w-[calc(100vw-40px)] -translate-x-1/2 items-center gap-2.5 rounded-[13px] px-[22px] py-[13px] text-[0.84rem] font-bold shadow-[0_12px_40px_rgba(0,0,0,0.5)] transition-all duration-300 ${
+          toast.error
+            ? "border border-[rgba(255,77,94,0.45)] bg-[#2b1216] text-[#ffe3e6]"
+            : "border border-[rgba(46,229,157,0.45)] bg-[#10281c] text-[#d9ffef]"
+        } ${
+          toast.visible
+            ? `translate-y-0 opacity-100 ${toast.error ? "" : "dndc-toast-bounce"}`
+            : "pointer-events-none translate-y-5 opacity-0"
+        }`}
+      >
+        <i
+          className={
+            toast.error
+              ? "fa-solid fa-circle-exclamation text-[#ff4d5e]"
+              : "fa-solid fa-circle-check text-[#2ee59d]"
+          }
         />
 
-        {/* Sliding Panel Content */}
-        <div 
-          className={`absolute top-0 inset-x-0 bg-white border-b-2 border-orange-100 shadow-2xl p-6 transition-transform duration-300 ease-in-out z-10 ${
-            isDrawerOpen ? "translate-y-0" : "-translate-y-full"
-          }`}
-        >
-          <div className="max-w-md mx-auto relative pt-4">
-            {/* Close Cross Trigger */}
-            <button 
-              onClick={() => setIsDrawerOpen(false)}
-              className="absolute top-0 right-0 text-gray-400 hover:text-gray-600 font-bold text-lg"
-            >
-              ✕
-            </button>
-
-            <div className="text-center mb-4">
-              <h3 className="text-base sm:text-lg font-black text-gray-950">Select Preferred Callback Window</h3>
-              <p className="text-gray-500 text-xs mt-0.5">Enter your details for our team to reach out.</p>
-            </div>
-
-            {/* NEW: Explicit Full Name Input Field Inside Drawer */}
-            <div className="mb-3">
-              <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">
-                Your Full Name
-              </label>
-              <input
-                type="text"
-                placeholder="Enter your name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                className="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-4 py-2.5 text-xs font-medium text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#ff6600] focus:bg-white transition-all shadow-inner"
-              />
-            </div>
-
-            {/* Time Slot Radio Group */}
-            <div className="grid grid-cols-1 gap-2 mb-4">
-              <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mt-1">
-                Choose Time Slot
-              </label>
-              {[
-                { id: "11:00 AM - 1:00 PM", label: "11:00 AM - 1:00 PM" },
-                { id: "1:00 PM - 4:00 PM", label: "1:00 PM - 4:00 PM" },
-                { id: "4:00 PM - 7:00 PM", label: "4:00 PM - 7:00 PM" }
-              ].map((slot) => (
-                <label 
-                  key={slot.id}
-                  className={`flex items-center space-x-3 border-2 rounded-xl px-4 py-3 cursor-pointer transition-all ${
-                    drawerSlot === slot.id 
-                      ? "border-[#ff6600] bg-orange-50/40 font-bold text-[#ff6600]" 
-                      : "border-gray-200 bg-white hover:bg-gray-50 text-gray-700 font-medium"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="drawerSlot"
-                    value={slot.id}
-                    checked={drawerSlot === slot.id}
-                    onChange={(e) => setDrawerSlot(e.target.value)}
-                    className="h-4 w-4 text-[#ff6600] border-gray-300 focus:ring-[#ff6600] accent-[#ff6600]"
-                  />
-                  <span className="text-xs sm:text-sm">{slot.label}</span>
-                </label>
-              ))}
-            </div>
-
-            {/* Submit Action Redirection Trigger */}
-           {/* Submit Action Redirection Trigger */}
-            <button
-              disabled={!drawerSlot || !formData.name.trim()}
-              onClick={() => {
-                const studentName = formData.name.trim();
-                const textMessage = `hey ${studentName} this side, i wana know about this course please call me during this time ${drawerSlot}`;
-                const encodedMsg = encodeURIComponent(textMessage);
-                const targetNumber = "917879645092"; 
-
-                // Detects if the user is on mobile or desktop to choose the fastest direct link
-                const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-                
-                let whatsappUrl;
-                if (isMobile) {
-                  // Mobile deep link protocol to force open the native mobile app directly
-                  whatsappUrl = `https://wa.me/${targetNumber}?text=${encodedMsg}`;
-                } else {
-                  // Direct desktop URL targeting web instance to completely skip the intermediate landing tab
-                  whatsappUrl = `https://web.whatsapp.com/send?phone=${targetNumber}&text=${encodedMsg}`;
-                }
-                
-                window.open(whatsappUrl, "_blank");
-                setIsDrawerOpen(false);
-              }}
-              className={`w-full text-white font-black text-xs py-3.5 rounded-xl uppercase tracking-wider transition-all shadow-md ${
-                drawerSlot && formData.name.trim()
-                  ? "bg-[#ff6600] hover:bg-[#e05a00] shadow-orange-500/20 active:scale-[0.99]" 
-                  : "bg-gray-300 cursor-not-allowed shadow-none"
-              }`}
-            >
-              Send Request →
-            </button>
-          </div>
-        </div>
+        <span>{toast.message}</span>
       </div>
     </div>
   );
-};
-
-export default HeroSection;
+}
