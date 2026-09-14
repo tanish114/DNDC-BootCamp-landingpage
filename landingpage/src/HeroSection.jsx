@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import rohitSir from "./assets/rohit-sir.webp";
 import maheshSir from "./assets/mahesh-sir.jpeg";
+import dndcLogo from "./assets/DNDC-header-logo.png";
 const GOOGLE_SHEET_URL =
 "https://script.google.com/macros/s/AKfycbwVn45g3EkJMJsG8GilG72cntlYoKYHFjeYz3zkoLBUIE-H91np88AgOLqH3a5lzn2I/exec"
 const WHATSAPP_NUMBER = "917879645092";
@@ -1071,14 +1072,11 @@ export default function HeroSection() {
             rel="noopener noreferrer"
             className="flex items-center gap-[10px] text-[#eef2f8] no-underline transition-transform duration-300 hover:scale-[1.03]"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#ff6600] to-[#ff9445] text-white shadow-[0_6px_18px_rgba(255,102,0,0.35)] transition-transform duration-300">
-              <i className="fa-solid fa-chart-line text-[1.05rem]" />
-            </span>
-
-            <span className="text-[1.3rem] font-extrabold tracking-[0.02em]">
-              DNDC
-              {/* <span className="text-[#ff6600]">.in</span> */}
-            </span>
+           <img
+  src={dndcLogo}
+  alt="DNDC"
+  className="h-15 w-auto object-contain"
+/>
           </a>
 
           <button
