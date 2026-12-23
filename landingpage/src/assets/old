@@ -6,10 +6,18 @@ const GOOGLE_SHEET_URL =
 "https://script.google.com/macros/s/AKfycbwVn45g3EkJMJsG8GilG72cntlYoKYHFjeYz3zkoLBUIE-H91np88AgOLqH3a5lzn2I/exec"
 const WHATSAPP_NUMBER = "917879645092";
 
+const socialLinks = [
+  { name: "Facebook", icon: "facebook-f", color: "#1877f2", href: "https://www.facebook.com/share/1HYYvvEXjD/" },
+  { name: "Instagram", icon: "instagram", color: "#e1306c", href: "https://www.instagram.com/dndc_official?hvrq=bXMzcm4ycWJieDl4" },
+  { name: "YouTube", icon: "youtube", color: "#e60018", href: "https://youtube.com/@dndc_official?si=KgLk6wf4iYUn10Sg" },
+  { name: "LinkedIn", icon: "linkedin-in", color: "#0a66c2", href: "https://www.linkedin.com/company/dndc-it-institute/" },
+  { name: "WhatsApp", icon: "whatsapp", color: "#128c52", href: "https://wa.me/919399363022" },
+];
+
 const features = [
-  "Live practical training — learn by doing, not just watching",
-  "Real datasets & real projects for your portfolio",
-  "Interview preparation & placement assistance",
+  "Practise data analysis in live, mentor-led classes",
+  "Build a portfolio with real datasets and interactive dashboards",
+  "Prepare for interviews with résumé and placement support",
 ];
 
 const tools = [
@@ -77,22 +85,22 @@ const stats = [
 const whyCards = [
   {
     icon: "fa-solid fa-stopwatch",
-    title: "No 6–8 Month Wait",
+    title: "90 Days of Applied Analytics",
     description:
-      "Most courses stretch simple topics over months. We cut the fluff and teach exactly what analysts use daily — so you're job-ready in 90 days.",
+      "In 90 days, work through the tasks analysts handle every day, from cleaning messy data to explaining trends in a dashboard.",
   },
   {
     icon: "fa-solid fa-indian-rupee-sign",
-    title: "Made Affordable",
+    title: "One Transparent Fee",
     description:
-      "Quality education shouldn't cost ₹50,000+. At ₹15,000 flat, this course is built for students & professionals on a budget.",
-    strong: "₹15,000 flat",
+      "For ₹14,999 flat, you get live classes, a portfolio project and interview preparation.",
+    strong: "₹14,999 flat",
   },
   {
     icon: "fa-solid fa-laptop-code",
-    title: "100% Practical",
+    title: "Hands-On Case Studies",
     description:
-      "Every class is hands-on with real datasets, dashboards and case studies. You learn by building — not by watching endless theory.",
+      "Work with real datasets in every class. Explore a business question, build a dashboard and explain what the numbers mean.",
   },
 ];
 
@@ -102,7 +110,7 @@ const roadmap = [
     month: "Month 1",
     title: "Excel + SQL Foundations",
     description:
-      "Advanced Excel (formulas, pivots, dashboards) and SQL from scratch — querying, joins, aggregations on real business databases.",
+      "Use advanced Excel formulas and pivot tables to spot trends. Write SQL queries to join tables and summarise business data.",
     tools: ["Excel", "SQL"],
   },
   {
@@ -110,7 +118,7 @@ const roadmap = [
     month: "Month 2",
     title: "Python + ETL Pipelines",
     description:
-      "Python for data analysis (Pandas, NumPy), data cleaning, and building practical ETL workflows to extract, transform & load data.",
+      "Clean and analyse data with pandas and NumPy. Build an ETL pipeline to extract, transform and load data for reporting.",
     tools: ["Python", "ETL"],
   },
   {
@@ -118,7 +126,7 @@ const roadmap = [
     month: "Month 3",
     title: "Power BI + Capstone Project",
     description:
-      "Interactive dashboards & reports in Power BI, then a full end-to-end capstone project for your portfolio + interview prep.",
+      "Build an interactive Power BI dashboard for your capstone project. Practise presenting your findings in a job interview.",
     tools: ["Power BI", "Project"],
   },
 ];
@@ -128,32 +136,32 @@ const audiences = [
     number: "01",
     title: "Students & Freshers",
     description:
-      "Start a data career fast without spending lakhs or waiting a year.",
+      "Build your first analytics portfolio and practise explaining your work to recruiters.",
   },
   {
     number: "02",
     title: "Working Professionals",
     description:
-      "Tight schedule? Upskill in 3 months with flexible time slots.",
+      "Fit three months of live training around your work schedule with flexible class times.",
   },
   {
     number: "03",
-    title: "Non-Tech Switchers",
+    title: "Career Changers",
     description:
-      "From sales, HR or commerce — no coding background needed.",
+      "Apply your experience in sales, HR or commerce to data analysis. No coding experience required.",
   },
   {
     number: "04",
-    title: "Budget Learners",
+    title: "Cost-Conscious Learners",
     description:
-      "Get the same core skills of a ₹50K course — at just ₹15,000.",
+      "Get live training, a capstone project and career support for ₹14,999.",
   },
 ];
 
 const urgencyPoints = [
   {
     icon: "fa-solid fa-hourglass-half",
-    title: "Admission Freeze",
+    title: "Limited Enrolment",
     description: "Closes when seat 30 is booked",
   },
   {
@@ -163,7 +171,7 @@ const urgencyPoints = [
   },
   {
     icon: "fa-solid fa-bullseye",
-    title: "1-on-1 Doubt Sessions",
+    title: "One-to-One Mentoring",
     description: "Personal mentor guidance",
   },
 ];
@@ -172,32 +180,32 @@ const faqs = [
   {
     question: "Do I need any coding or technical background?",
     answer:
-      "No. The course starts completely from scratch with Excel and SQL basics before moving to Python. Anyone from any background can join.",
+      "No. You’ll start with Excel and SQL fundamentals before writing your first Python scripts. Students from any academic background can join.",
   },
   {
-    question: "Why is it only ₹15,000 when other courses cost ₹50,000+?",
+    question: "What does the ₹14,999 course fee cover?",
     answer:
-      "We removed the fluff — long theory modules, filler content and inflated pricing. You pay only for the practical skills companies actually hire for: Excel, SQL, Power BI, Python and ETL.",
+      "The one-time fee covers live classes, recordings, practical projects and placement support. You’ll work with Excel, SQL, Python and Power BI and learn how to build ETL pipelines.",
   },
   {
-    question: "How can a 3-month course cover what others teach in 6–8 months?",
+    question: "How is the three-month programme structured?",
     answer:
-      "Most long courses stretch the same syllabus with slow pacing and extra theory. Our fast-track format is intensive and 100% hands-on, so you learn faster by working directly on real datasets and projects.",
+      "Start with Excel and SQL, then use Python to prepare data for analysis. In the final month, bring those skills together in a Power BI capstone project.",
   },
   {
     question: "Are classes live? What if I miss one?",
     answer:
-      "Yes, all sessions are live and interactive. Recordings are shared after every class so you never fall behind.",
+      "Yes. You can ask questions during every live session. We share a recording after each class so you can catch up or revisit a topic.",
   },
   {
     question: "Will I get a certificate and placement help?",
     answer:
-      "Yes. On completing your capstone project you receive a verified DNDC certificate, plus resume building, interview preparation and placement assistance.",
+      "Yes. Complete your capstone project to earn a verified DNDC certificate. You’ll also get résumé guidance, interview preparation and placement assistance.",
   },
   {
     question: "What happens after I fill the form?",
     answer:
-      "Our team calls you in your chosen time slot, answers your questions, and books your free demo class. No payment is needed to attend the demo.",
+      "Our team will call during your preferred time slot to answer your questions and schedule your free demo. No payment is required.",
   },
 ];
 
@@ -341,6 +349,7 @@ export default function HeroSection() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            entry.target.dataset.entered = "true";
             entry.target.style.opacity = "1";
             entry.target.style.transform = "translateY(0)";
             revealObserverRef.current?.unobserve(entry.target);
@@ -930,7 +939,97 @@ export default function HeroSection() {
           }
         }
 
+        .dndc-social {
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          max-width: 510px;
+          margin: 24px auto 0;
+        }
+        .dndc-social a {
+          display: grid;
+          justify-items: center;
+          gap: 10px;
+          color: #c3cddd;
+          text-decoration: none;
+          font-size: clamp(9px, 2.65vw, 12px);
+          font-weight: 700;
+          border-radius: 12px;
+        }
+        .dndc-social i {
+          display: grid;
+          place-items: center;
+          width: clamp(44px, 12vw, 54px);
+          aspect-ratio: 1;
+          border-radius: 30%;
+          color: white;
+          background: var(--brand);
+          font-size: 24px;
+          box-shadow: inset 0 1px 1px #ffffff45, 0 6px 16px #0004;
+        }
+        .dndc-social .fa-instagram {
+          background: linear-gradient(35deg, #ffb443, #dc215d 48%, #7137cf);
+        }
+        .dndc-social a:focus-visible {
+          outline: 2px solid #ff994d;
+          outline-offset: 4px;
+        }
+        .dndc-social a:is(:hover, :focus-visible) { color: white; }
+        @media (prefers-reduced-motion: no-preference) {
+          [data-entered] .dndc-social a {
+            animation: dndc-focus-in .55s ease-out var(--delay) backwards;
+          }
+          .dndc-social i { transition: transform .24s ease, box-shadow .24s ease; }
+          .dndc-social a:is(:hover, :focus-visible) i {
+            transform: translateY(-5px) scale(1.06);
+            box-shadow: 0 8px 24px -7px var(--brand);
+          }
+          .dndc-social a:active i { transform: scale(.94); }
+        }
+
+        @keyframes dndc-focus-in {
+          from { opacity: 0; translate: 0 14px; scale: .97; }
+          to { opacity: 1; translate: 0 0; scale: 1; }
+        }
+        @keyframes dndc-accent {
+          from { background-size: 0% 2px; }
+          to { background-size: 100% 2px; }
+        }
+        @keyframes dndc-badge-in {
+          from { scale: .72; rotate: -9deg; }
+          65% { scale: 1.08; rotate: 3deg; }
+          to { scale: 1; rotate: 0deg; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          [data-entered] h2 > span:last-child {
+            background-image: linear-gradient(90deg, #ff6600, #ffb066, transparent);
+            background-position: left bottom;
+            background-repeat: no-repeat;
+            animation: dndc-accent .8s .22s cubic-bezier(.2,.8,.2,1) both;
+          }
+          :is(article[data-entered], details, [data-benefit]):nth-child(2) { --step: 85ms; }
+          :is(article[data-entered], details, [data-benefit]):nth-child(3) { --step: 170ms; }
+          :is(article[data-entered], details):nth-child(4) { --step: 255ms; }
+          details:nth-child(5) { --step: 320ms; }
+          details:nth-child(6) { --step: 385ms; }
+          article[data-entered] > :is(h3,p),
+          .mentor-card[data-entered] h3,
+          [data-entered] > details,
+          [data-entered] [data-benefit] {
+            animation: dndc-focus-in .55s cubic-bezier(.16,1,.3,1) calc(100ms + var(--step, 0ms)) backwards;
+          }
+          article[data-entered] > p {
+            animation-delay: calc(190ms + var(--step, 0ms));
+          }
+          article[data-entered]:not(.mentor-card) > :first-child,
+          article[data-entered] > span:nth-child(2),
+          [data-entered] [data-benefit] i {
+            animation: dndc-badge-in .6s ease-out calc(140ms + var(--step, 0ms)) backwards;
+          }
+          [data-entered] > details:focus-within { animation: none; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
+          [data-reveal] { transition-delay: 0s !important; }
           *,
           *::before,
           *::after {
@@ -1139,11 +1238,11 @@ export default function HeroSection() {
             </h1>
 
             <p className="max-w-[540px] text-[0.98rem] leading-relaxed text-[#9aa5b8]">
-              A fast, practical &amp; affordable program by{" "}
-              <strong>DNDC</strong> — built for people who can't spend{" "}
-              <s className="text-[#647084]">6–8 months</s> or{" "}
-              <s className="text-[#647084]">₹50,000+</s> on a full course.
-              Learn only what the industry actually needs.
+              Join the live data analytics programme at{" "}
+              <strong>DNDC</strong>. Skip the{" "}
+              <s className="text-[#647084]">6–8 months</s> and{" "}
+              <s className="text-[#647084]">₹50,000+</s> price tag.
+              Build a portfolio that shows how you turn raw data into business decisions.
             </p>
 
             {/* PRICE CARD */}
@@ -1175,7 +1274,7 @@ export default function HeroSection() {
                   </span>
 
                   <span className="text-[2rem] font-extrabold text-[#ff6600] [text-shadow:0_0_26px_rgba(255,102,0,0.45)]">
-                    ₹15,000
+                    ₹14,999
                   </span>
                 </div>
 
@@ -1260,7 +1359,7 @@ export default function HeroSection() {
                 <div className="mt-1.5 h-[3px] w-12 rounded-sm bg-[#ff6600] transition-all duration-300 hover:w-[84px]" />
 
                 <p className="mt-1.5 text-[0.78rem] text-[#9aa5b8]">
-                  Fill the form — our team will call you within 24 hrs
+                  Submit the form and we’ll call you within 24 hours.
                 </p>
               </div>
 
@@ -1450,9 +1549,9 @@ export default function HeroSection() {
             </span>
 
             <h2 className="mt-1.5 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold tracking-[-0.01em]">
-              Full Skill.{" "}
+              Three Months.{" "}
               <span className="text-[#ff6600]">
-                Half the Time. Third the Price.
+                A Portfolio You Can Present.
               </span>
             </h2>
 
@@ -1478,9 +1577,9 @@ export default function HeroSection() {
                 <p className="text-[0.85rem] text-[#9aa5b8]">
                   {card.strong ? (
                     <>
-                      Quality education shouldn't cost ₹50,000+. At{" "}
-                      <strong>{card.strong}</strong>, this course is built for
-                      students &amp; professionals on a budget.
+                      For{" "}
+                      <strong>{card.strong}</strong>, you get live classes,
+                      a portfolio project and interview preparation.
                     </>
                   ) : (
                     card.description
@@ -1609,8 +1708,8 @@ export default function HeroSection() {
       </h2>
 
       <p className="mx-auto mt-4 max-w-[600px] text-[0.92rem] leading-relaxed text-[#9aa5b8]">
-        Get practical guidance from experienced mentors who turn complex
-        concepts into real-world skills.
+        Learn how experienced mentors approach a dataset, test assumptions
+        and explain their findings.
       </p>
 
       <div className="mx-auto mt-5 h-[3px] w-12 rounded-full bg-[#ff6600]" />
@@ -1811,7 +1910,7 @@ export default function HeroSection() {
               </h4>
 
               <p className="text-[0.8rem] text-[#9aa5b8]">
-                Talk to our advisors — get instant, honest guidance for free.
+                Ask an advisor how the course fits your experience and career goals.
               </p>
             </div>
 
@@ -1862,9 +1961,9 @@ export default function HeroSection() {
                 </h2>
 
                 <p className="mx-auto mt-2 max-w-[520px] text-[0.85rem] text-[#9aa5b8]">
-                  We keep batches small so every student gets personal
-                  attention and doubt-solving. Once 30 seats fill, admissions
-                  close.
+                  We limit each batch to 30 students so you have time to ask
+                  questions and get individual feedback. Admissions close when
+                  all 30 seats are filled.
                 </p>
               </div>
 
@@ -1919,6 +2018,7 @@ export default function HeroSection() {
                 {urgencyPoints.map((point) => (
                   <div
                     key={point.title}
+                    data-benefit
                     className="flex items-center gap-3 rounded-[13px] border border-white/[0.08] bg-[rgba(10,14,22,0.5)] p-3.5"
                   >
                     <i
@@ -2014,6 +2114,31 @@ export default function HeroSection() {
             FOOTER
             =================================================== */}
 
+        <section
+          data-reveal
+          aria-labelledby="dndc-connect"
+          className="border-t border-white/[0.08] px-2 py-10 text-center transition-all duration-700"
+        >
+          <h2 id="dndc-connect" className="text-2xl font-extrabold">
+            Connect with <span className="text-[#ff6600]">DNDC</span>
+          </h2>
+          <nav aria-label="DNDC social media" className="dndc-social">
+            {socialLinks.map(({ name, icon, color, href }, index) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`DNDC on ${name} (opens in a new tab)`}
+                style={{ "--brand": color, "--delay": `${index * 85}ms` }}
+              >
+                <i className={`fa-brands fa-${icon}`} aria-hidden="true" />
+                <span>{name}</span>
+              </a>
+            ))}
+          </nav>
+        </section>
+
         <footer className="border-t border-white/[0.08] py-[26px]">
           <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-2.5 px-5 text-[0.78rem] text-[#647084] max-sm:justify-center max-sm:text-center">
             <p>
@@ -2061,7 +2186,7 @@ export default function HeroSection() {
                 <s className="text-[0.78rem] font-medium text-[#647084]">
                   ₹45,000
                 </s>{" "}
-                <strong className="text-[#ff6600]">₹15,000</strong>{" "}
+                <strong className="text-[#ff6600]">₹14,999</strong>{" "}
                 <span className="text-[0.74rem] font-bold text-[#2ee59d]">
                   • Free Demo
                 </span>
@@ -2217,4 +2342,3 @@ export default function HeroSection() {
     </div>
   );
 }
-
