@@ -64,7 +64,7 @@ const mentors = [
     icon: "fa-solid fa-code",
   },
   {
-    name: "Saurabh Sir",
+    name: "Sourabh Sir",
     role: "Personality Development Trainer",
     image: saurabhSir,
     position: "50% 42%",
